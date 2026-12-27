@@ -51,6 +51,7 @@ const structuredData = [
   <section class="detail-grid">
     <article class="detail-card">
       <h2>Send a message</h2>
+      <p>FormSubmit forwards your name, email and message to Worker Pay Tools. Please leave out pay stubs, employee details and account numbers.</p>
       <form class="contact-form" action={site.contactFormAction} method="POST">
         <input type="hidden" name="_subject" value="Worker Pay Tools contact form" />
         <input type="hidden" name="_next" value={`${site.url}/contact/thanks/`} />
@@ -85,14 +86,27 @@ const structuredData = [
           <button class="primary-button" type="submit">Send message</button>
         </div>
       </form>
+      <p>If the form fails, <a id="contact-fallback" href={`mailto:${site.contactFormAction.split("/").at(-1)}`}>open your email app</a> to send your request directly.</p>
     </article>
 
     <article class="detail-card">
       <h2>What to include</h2>
-      <p>If you are asking about a calculator, include the tool name, the numbers you entered, and what result you expected to see.</p>
+      <p>If you are asking about a calculator, include the tool name, fictional numbers, and what result you expected to see.</p>
       <div class="disclaimer-card">
         This calculator site is for educational and planning purposes only. It does not replace professional payroll, tax, legal, or accounting advice.
       </div>
     </article>
   </section>
+  <script>
+    import { track } from "@vercel/analytics";
+    if (new URLSearchParams(location.search).get("topic") === "crew-workbook") {
+      const form = document.querySelector<HTMLFormElement>(".contact-form")!;
+      form.querySelector<HTMLInputElement>('[name="subject"]')!.value = "Crew workbook launch notice";
+      form.querySelector<HTMLTextAreaElement>("textarea")!.value = "Please email me once if the proposed $29 crew workbook becomes available.";
+      const fallback = document.querySelector<HTMLAnchorElement>("#contact-fallback")!;
+      fallback.href += "?subject=Crew%20workbook%20launch%20notice&body=" + encodeURIComponent("Please email me once if the proposed $29 crew workbook becomes available.");
+      fallback.addEventListener("click", () => track("Workbook email opened"));
+      form.addEventListener("submit", () => track("Workbook submit attempt"));
+    }
+  </script>
 </BaseLayout>

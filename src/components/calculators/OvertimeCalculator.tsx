@@ -8,6 +8,8 @@ type OvertimeResults = {
   regularPay: string;
   overtimePay: string;
   totalPay: string;
+  otRate: string;
+  premium: string;
 };
 
 export default function OvertimeCalculator() {
@@ -21,8 +23,8 @@ export default function OvertimeCalculator() {
   function calculate() {
     const r = parseNumberInput(rate);
     const h = parseNumberInput(hours);
-    const t = parseNumberInput(threshold) || 40;
-    const m = parseNumberInput(multiplier) || 1.5;
+    const t = parseNumberInput(threshold);
+    const m = parseNumberInput(multiplier);
     const errors: Record<string, string> = {};
 
     if (r <= 0) {
@@ -31,6 +33,11 @@ export default function OvertimeCalculator() {
 
     if (h <= 0) {
       errors.hours = "Enter total hours worked to calculate overtime pay.";
+    }
+
+    if (h > 168 || t > 168 || !threshold || m < 1) errors.form = "Enter up to 168 hours, an overtime threshold from 0 to 168 and a multiplier of at least 1.";
+    if ([rate, hours, threshold, multiplier].some(value => !Number.isFinite(parseNumberInput(value)))) {
+      errors.form = "Use nonnegative numbers with a decimal point. Check for extra symbols or misplaced commas.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -53,6 +60,8 @@ export default function OvertimeCalculator() {
       overtimeHours: formatNumber(overtimeHours),
       regularPay: formatMoney(regularPay),
       overtimePay: formatMoney(overtimePay),
+      otRate: formatMoney(r*m),
+      premium: formatMoney(overtimeHours*r*(m-1)),
       totalPay: formatMoney(totalPay)
     });
   }
@@ -67,7 +76,7 @@ export default function OvertimeCalculator() {
   }
 
   return (
-    <div style={{ margin: "2rem 0" }}>
+    <div className="calculator-block" onChangeCapture={() => { setResults(null); setFieldErrors({}); }}>
       <style>{`
         .ot-wrap {
           margin-top: 1.5rem;
@@ -240,9 +249,6 @@ export default function OvertimeCalculator() {
         }
       `}</style>
 
-      <h2>Overtime Calculator</h2>
-      <p>Estimate overtime pay based on hours worked, hourly rate, and your overtime rule.</p>
-
       <div className="ot-wrap">
         <div className="ot-card">
           <h3 className="ot-heading">Enter Pay Details</h3>
@@ -251,8 +257,8 @@ export default function OvertimeCalculator() {
           </p>
 
           {Object.keys(fieldErrors).length > 0 && (
-            <div className="ot-validation-alert">
-              Add the missing required fields below to calculate a complete overtime estimate.
+            <div className="ot-validation-alert" role="alert">
+              {Object.values(fieldErrors).join(" ")}
             </div>
           )}
 
@@ -341,7 +347,7 @@ export default function OvertimeCalculator() {
           </div>
         </div>
 
-        <div className="ot-card">
+        <div className="ot-card" aria-live="polite">
           <h3 className="ot-heading">Results</h3>
 
           {!results && (
@@ -360,8 +366,10 @@ export default function OvertimeCalculator() {
               <div className="ot-breakdown">
                 <p>Regular Hours: {results.regularHours}</p>
                 <p>Overtime Hours: {results.overtimeHours}</p>
+                <p>Overtime rate per hour: {results.otRate}</p>
                 <p>Regular Pay: {results.regularPay}</p>
                 <p>Overtime Pay: {results.overtimePay}</p>
+                <p>Extra pay above straight time (included): {results.premium}</p>
               </div>
 
               <div className="ot-summary">

@@ -3,12 +3,14 @@ import ResultActions from "./ResultActions";
 import {
   formatMoney,
   formatNumberInput,
-  formatWholeNumber,
+  formatNumber,
   parseNumberInput
 } from "./numberFormat";
 
 type Results = {
   annual: string;
+  twoWeeks: string;
+  halfMonth: string;
   monthly: string;
   weekly: string;
   daily: string;
@@ -46,6 +48,13 @@ export default function HourlyToSalaryCalculator() {
       errors.daysPerWeek = "Enter days per week greater than zero.";
     }
 
+    if (workDays > 7 || weeklyHours > 24 * workDays) errors.daysPerWeek = "Use up to 7 days, allowing at most 24 hours per workday.";
+    if (weeklyHours > 168) errors.hoursPerWeek = "A week has at most 168 hours.";
+    if (paidWeeks > 52) errors.weeksPerYear = "Use up to 52 paid weeks for this annual estimate.";
+    if ([hourlyRate, hoursPerWeek, weeksPerYear, daysPerWeek].some(value => !Number.isFinite(parseNumberInput(value)))) {
+      errors.form = "Use nonnegative numbers with a decimal point. Check for extra symbols or misplaced commas.";
+    }
+
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setResults(null);
@@ -59,10 +68,12 @@ export default function HourlyToSalaryCalculator() {
 
     setResults({
       annual: formatMoney(annualPay),
+      twoWeeks: formatMoney(weeklyPay * 2),
+      halfMonth: formatMoney(annualPay / 24),
       monthly: formatMoney(annualPay / 12),
       weekly: formatMoney(weeklyPay),
       daily: formatMoney(dailyPay),
-      hoursPerYear: formatWholeNumber(weeklyHours * paidWeeks)
+      hoursPerYear: formatNumber(weeklyHours * paidWeeks)
     });
   }
 
@@ -76,19 +87,14 @@ export default function HourlyToSalaryCalculator() {
   }
 
   return (
-    <div className="calculator-block">
-      <h2>Hourly to Salary Calculator</h2>
-      <p>
-        Estimate annual salary, monthly pay, and weekly pay from an hourly wage.
-      </p>
-
+    <div className="calculator-block" onChangeCapture={() => { setResults(null); setFieldErrors({}); }}>
       <div className="calc-grid">
         <div className="calc-panel">
           <h3>Enter Hourly Details</h3>
 
           {Object.keys(fieldErrors).length > 0 && (
-            <div className="validation-alert">
-              Add the missing information below to calculate a complete hourly-to-salary estimate.
+            <div className="validation-alert" role="alert">
+              {Object.values(fieldErrors).join(" ")}
             </div>
           )}
 
@@ -186,7 +192,7 @@ export default function HourlyToSalaryCalculator() {
           </div>
         </div>
 
-        <div className="calc-panel">
+        <div className="calc-panel" aria-live="polite">
           <h3>Results</h3>
 
           {!results && <p className="muted">Enter your hourly details and click calculate.</p>}
@@ -200,9 +206,13 @@ export default function HourlyToSalaryCalculator() {
 
               <dl className="result-list">
                 <div>
-                  <dt>Monthly pay</dt>
+                  <dt>Average monthly pay</dt>
                   <dd>{results.monthly}</dd>
                 </div>
+                <div>
+                  <dt>Twice monthly (average)</dt><dd>{results.halfMonth}</dd>
+                </div>
+                <div><dt>Two paid weeks</dt><dd>{results.twoWeeks}</dd></div>
                 <div>
                   <dt>Weekly pay</dt>
                   <dd>{results.weekly}</dd>

@@ -87,6 +87,9 @@ const structuredData = [
       <p>{guide.description}</p>
     </section>
 
+    {primaryTool && <p class="quick-links"><a href={`/tools/${primaryTool.slug}/`}>Use the {primaryTool.title} →</a></p>}
+    {guide.slug === "how-overtime-pay-works" && <p>Check the <a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">U.S. Department of Labor overtime guidance</a> for coverage and regular rate rules.</p>}
+    {guide.slug === "gross-pay-vs-net-pay" && <p>For federal income tax, see the <a href="https://www.irs.gov/payments/tax-withholding">IRS withholding resources</a>.</p>}
     {guide.sections?.map((section, index) => (
       <>
         <section class="guide-section">

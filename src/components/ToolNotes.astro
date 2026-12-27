@@ -1,0 +1,75 @@
+---
+const { slug } = Astro.props;
+const crew = slug === "crew-labor-cost-calculator";
+const hourly = slug === "hourly-to-salary-calculator";
+const salary = slug === "salary-to-hourly-calculator";
+const ot = slug === "overtime-calculator";
+const card = slug === "time-card-calculator";
+const net = slug === "net-pay-estimator";
+const check = slug === "paycheck-calculator";
+const money = (n:number) => n.toLocaleString("en-US",{style:"currency", currency:"USD",maximumFractionDigits:0,minimumFractionDigits:0});
+---
+{(ot || card) && <aside class="next-step">
+  <h2>Adding up more than one time card?</h2>
+  <p>Keep each person’s overtime separate and download the combined wage estimate.</p>
+  <a href="/tools/crew-labor-cost-calculator/" data-interest="Crew calculator">Calculate crew wages →</a>
+</aside>}
+{crew && <aside class="next-step">
+  <h2>Doing this every week?</h2>
+  <p>A CSV works well for one week. If several people submit hours, compare a shared time clock with a spreadsheet before you pay for software.</p>
+  <a href="/team-time-tracking/" data-interest="Team guide">Compare time tracking options →</a>
+</aside>}
+<section class="reference">
+  {hourly && <>
+    <h2>How much is $25 an hour per year?</h2>
+    <p>At 40 hours a week for 52 paid weeks, $25 an hour is <strong>$52,000 a year</strong> before deductions. Two unpaid weeks reduce it to $50,000. At 30 hours for 52 weeks, it’s $39,000.</p>
+    <table><caption>Annual gross income at the same hourly rate across three schedules</caption>
+      <thead><tr><th>Hourly</th><th>30 h × 52</th><th>40 h × 50</th><th>40 h × 52</th></tr></thead>
+      <tbody>{[15,18,20,22,25,28,30,35,40,50].map(r => <tr><th scope="row">{money(r)}</th><td>{money(r*1560)}</td><td>{money(r*2000)}</td><td>{money(r*2080)}</td></tr>)}</tbody>
+    </table>
+    <h3>Why is two weeks of pay different from half a month?</h3>
+    <p>At $52,000, 26 equal checks would be $2,000 each. With two checks every month, 24 equal checks would be about $2,166.67 each. The annual amount stays the same. Actual hourly checks depend on hours worked.</p>
+    <p>This conversion pays every hour at the same rate. For extra shifts, use the <a href="/tools/overtime-calculator/">overtime calculator</a>.</p>
+  </>}
+  {salary && <>
+    <h2>What is a $60,000 salary per hour?</h2>
+    <p>At 40 hours per week over 52 weeks, $60,000 divided by 2,080 hours is <strong>$28.85 per hour</strong>. At 45 hours a week, the same salary works out to $25.64 per hour.</p>
+    <p>To compare the time two jobs require, use the weeks you expect to work in each. For a paid-hour equivalent, include paid vacation. This comparison cannot determine overtime eligibility.</p>
+  </>}
+  {ot && <>
+    <h2>How much is 5 hours of overtime at $20 an hour?</h2>
+    <p>At time and a half, the overtime rate is $30. Five overtime hours pay $150. Of that, $50 is the extra premium above straight time. With 40 regular hours, gross pay is <strong>$950</strong>.</p>
+    <table><caption>45-hour week with 40 regular hours and 5 overtime hours</caption>
+      <thead><tr><th>Base rate</th><th>OT rate (1.5×)</th><th>OT pay</th><th>Gross</th></tr></thead>
+      <tbody>{[16,18,20,22,24,26,30,40].map(r => <tr><th scope="row">{money(r)}</th><td>{money(r*1.5)}</td><td>{money(r*7.5)}</td><td>{money(r*47.5)}</td></tr>)}</tbody>
+    </table>
+    <p>For double time on the same five hours, set the multiplier to 2. At $20 an hour, those hours pay $200 and the weekly total rises to $1,000.</p>
+  </>}
+  {net && <>
+    <h2>What is the take-home pay on a $1,500 paycheck?</h2>
+    <p>With an example 18% deduction and a $75 fixed benefit charge, subtract $270 and $75. That leaves <strong>$1,155</strong>, or 77% of gross pay.</p>
+    <h3>How to estimate deductions from a pay stub</h3>
+    <p>Subtract take-home pay from gross pay. Divide that difference by gross pay and multiply by 100. If you use this all-in percentage, leave fixed deductions blank so you don’t count benefits twice. For a new check with different hours, separate flat charges before computing the percentage.</p>
+  </>}
+  {check && <>
+    <h2>One weekly paycheck with overtime</h2>
+    <p>At $18 an hour for 44 hours, regular wages are $720 and four hours at $27 add $108. With an example 20% deduction, $828 gross leaves <strong>$662.40</strong>. For a two-week check, calculate each workweek separately before adding the amounts.</p>
+  </>}
+  {slug === "hours-worked-calculator" && <>
+    <h2>How long is a 10 p.m. to 6 a.m. shift?</h2>
+    <p>Two hours before midnight plus six after midnight makes eight hours. A 30-minute unpaid break leaves <strong>7.5 hours</strong>. For a 15-minute break, the result is 7.75. Divide remaining minutes by 60 to get the decimal part.</p>
+  </>}
+  {card && <>
+    <h2>How do daily and weekly overtime compare?</h2>
+    <p>Four 10-hour days total 40 hours. The weekly option counts 40 regular hours. The daily option counts 32 regular and 8 overtime hours. At $20 per hour, that’s $800 versus $880. Each option models one rule in isolation.</p>
+  </>}
+  {(card || slug === "hours-worked-calculator") && <p>Use local clock times for shifts under 24 hours. If clocks change during a shift, adjust your hours separately. Totals use the underlying minutes before display rounding.</p>}
+  {crew && <>
+    <h2>Why calculate overtime per worker?</h2>
+    <p>One worker logs 45 hours at $20, earning $950. Another works 35 hours at $22, earning $770. Combined wages are <strong>$1,720</strong>. Pooling the 80 hours would miss the first worker’s five overtime hours and understate pay by $50.</p>
+    <p>Use one row per worker with a single rate and include all hours in the workweek. Do not split one person across projects here. Wages are rounded to cents per worker before adding them.</p>
+  </>}
+  {(ot || crew || card || check) && <p>Under <a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">U.S. federal overtime rules</a>, covered, nonexempt employees generally receive at least 1.5 times their regular rate after 40 hours in a workweek. Multiple rates, bonuses, exemptions and state rules may change the calculation.</p>}
+  {(net || check) && <p>This estimate uses your inputs only. It does not calculate tax brackets or withholding from a W-4. See <a href="https://www.irs.gov/payments/tax-withholding">IRS federal withholding guidance</a> for help estimating income tax.</p>}
+  <a href="/about/">Calculation assumptions and privacy</a>
+</section>

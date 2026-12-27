@@ -23,8 +23,8 @@ export default function PaycheckCalculator() {
   function calculate() {
     const rate = parseNumberInput(hourlyRate);
     const hours = parseNumberInput(hoursWorked);
-    const threshold = parseNumberInput(overtimeThreshold) || 40;
-    const multiplier = parseNumberInput(overtimeMultiplier) || 1.5;
+    const threshold = parseNumberInput(overtimeThreshold);
+    const multiplier = parseNumberInput(overtimeMultiplier);
     const deductionRate = parseNumberInput(deductionPercent) / 100;
     const errors: Record<string, string> = {};
 
@@ -34,6 +34,12 @@ export default function PaycheckCalculator() {
 
     if (hours <= 0) {
       errors.hoursWorked = "Enter total hours worked to calculate gross pay.";
+    }
+
+    if (hours > 168 || threshold > 168 || !overtimeThreshold || multiplier < 1) errors.form = "Enter up to 168 hours, an overtime threshold from 0 to 168 and a multiplier of at least 1.";
+    if (deductionRate > 1) errors.form = "Deductions must be between 0% and 100%.";
+    if ([hourlyRate, hoursWorked, overtimeThreshold, overtimeMultiplier, deductionPercent].some(value => !Number.isFinite(parseNumberInput(value)))) {
+      errors.form = "Use nonnegative numbers with a decimal point. Check for extra symbols or misplaced commas.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -72,20 +78,14 @@ export default function PaycheckCalculator() {
   }
 
   return (
-    <div className="calculator-block">
-      <h2>Paycheck Calculator</h2>
-      <p>
-        Estimate gross pay and a simple take-home amount from total weekly hours,
-        hourly rate, weekly overtime, and deductions.
-      </p>
-
+    <div className="calculator-block" onChangeCapture={() => { setResults(null); setFieldErrors({}); }}>
       <div className="calc-grid">
         <div className="calc-panel">
           <h3>Enter Paycheck Details</h3>
 
           {Object.keys(fieldErrors).length > 0 && (
-            <div className="validation-alert">
-              Add the missing required fields below to calculate a complete paycheck estimate.
+            <div className="validation-alert" role="alert">
+              {Object.values(fieldErrors).join(" ")}
             </div>
           )}
 
@@ -179,7 +179,7 @@ export default function PaycheckCalculator() {
           </div>
         </div>
 
-        <div className="calc-panel">
+        <div className="calc-panel" aria-live="polite">
           <h3>Results</h3>
 
           {!results && <p className="muted">Enter your paycheck details and click calculate.</p>}

@@ -25,6 +25,11 @@ export default function NetPayCalculator() {
       errors.grossPay = "Enter gross pay to estimate take-home pay.";
     }
 
+    if (percent > 100 || fixed > gross * (100 - percent) / 100 + 1e-8) errors.form = "Total deductions cannot exceed gross pay. Check your percentage and fixed amounts.";
+    if ([grossPay, deductionPercent, fixedDeductions].some(value => !Number.isFinite(parseNumberInput(value)))) {
+      errors.form = "Use nonnegative numbers with a decimal point. Check for extra symbols or misplaced commas.";
+    }
+
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setResults(null);
@@ -53,13 +58,7 @@ export default function NetPayCalculator() {
   }
 
   return (
-    <div className="calculator-block">
-      <h2>Net Pay Estimator</h2>
-      <p>
-        Estimate take-home pay from gross pay, a deduction percentage, and any
-        fixed deductions.
-      </p>
-
+    <div className="calculator-block" onChangeCapture={() => { setResults(null); setFieldErrors({}); }}>
       <div className="calc-grid">
         <div className="calc-panel">
           <h3>Enter Pay Details</h3>
@@ -69,8 +68,8 @@ export default function NetPayCalculator() {
           </p>
 
           {Object.keys(fieldErrors).length > 0 && (
-            <div className="validation-alert">
-              Add the missing required field below to calculate a complete net pay estimate.
+            <div className="validation-alert" role="alert">
+              {Object.values(fieldErrors).join(" ")}
             </div>
           )}
 
@@ -127,7 +126,7 @@ export default function NetPayCalculator() {
           </div>
         </div>
 
-        <div className="calc-panel">
+        <div className="calc-panel" aria-live="polite">
           <h3>Results</h3>
 
           {!results && <p className="muted">Enter your pay details and click calculate.</p>}
@@ -153,8 +152,8 @@ export default function NetPayCalculator() {
               <div className="summary-panel">
                 If your gross pay is{" "}
                 <strong>{formatMoney(parseNumberInput(grossPay))}</strong> and
-                deductions are{" "}
-                <strong>{formatNumber(parseNumberInput(deductionPercent), 1)}%</strong>,
+                the percentage deduction is{" "}
+                <strong>{formatNumber(parseNumberInput(deductionPercent), 1)}%</strong> plus <strong>{formatMoney(parseNumberInput(fixedDeductions))}</strong> in fixed deductions,
                 your estimated take-home pay is{" "}
                 <strong>{results.netPay}</strong>.
               </div>

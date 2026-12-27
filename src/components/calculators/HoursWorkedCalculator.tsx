@@ -1,3 +1,4 @@
+import { shiftMinutes } from "./numberFormat";
 import { useState } from "react";
 import ResultActions from "./ResultActions";
 import { formatNumber, formatNumberInput, parseNumberInput } from "./numberFormat";
@@ -11,7 +12,10 @@ export default function HoursWorkedCalculator() {
   const [rawHours, setRawHours] = useState("");
   const [overnight, setOvernight] = useState(false);
 
+  const [error, setError] = useState("");
+
   function resetCalculator() {
+    setError("");
     setStart("");
     setEnd("");
     setBreakMinutes("0");
@@ -21,29 +25,21 @@ export default function HoursWorkedCalculator() {
   }
 
   function calculate() {
-    if (!start || !end) return;
-
-    const startTime = new Date(`1970-01-01T${start}:00`);
-    const endTime = new Date(`1970-01-01T${end}:00`);
-
-    let diff = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
-    let isOvernight = false;
-
-    if (diff < 0) {
-      diff += 24;
-      isOvernight = true;
-    }
-
-    const breakHours = parseNumberInput(breakMinutes) / 60;
-    const finalHours = Math.max(diff - breakHours, 0);
-
-    setRawHours(formatNumber(diff));
+    if (!start || !end) return setError("Enter a start and end time.");
+    const duration = shiftMinutes(start, end);
+    const rest = parseNumberInput(breakMinutes);
+    if (!duration) return setError("Choose different start and end times for a shift under 24 hours.");
+    if (!Number.isFinite(rest) || rest >= duration) return setError("Enter a nonnegative break shorter than your shift.");
+    setError("");
+    const finalHours = (duration - rest) / 60;
+    const isOvernight = end < start;
+    setRawHours(formatNumber(duration / 60));
     setTotalHours(formatNumber(finalHours));
     setOvernight(isOvernight);
   }
 
   return (
-    <div style={{ margin: "2rem 0" }}>
+    <div className="calculator-block" onChangeCapture={() => { setTotalHours(""); setError(""); }}>
       <style>{`
         .hw-wrap {
           margin-top: 1.5rem;
@@ -185,12 +181,10 @@ export default function HoursWorkedCalculator() {
         }
       `}</style>
 
-      <h2>Hours Worked Calculator</h2>
-      <p>Find the number of hours worked between a start time and end time, with an optional unpaid break.</p>
-
       <div className="hw-wrap">
         <div className="hw-card">
           <h3 className="hw-heading">Enter Shift Details</h3>
+          {error && <div role="alert" className="validation-alert">{error}</div>}
           <p className="hw-subtle">
             Use this calculator for a single shift. Overnight shifts are handled automatically.
           </p>
@@ -246,7 +240,7 @@ export default function HoursWorkedCalculator() {
           </div>
         </div>
 
-        <div className="hw-card">
+        <div className="hw-card" aria-live="polite">
           <h3 className="hw-heading">Results</h3>
 
           {!totalHours && (

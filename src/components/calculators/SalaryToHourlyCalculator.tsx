@@ -3,7 +3,7 @@ import ResultActions from "./ResultActions";
 import {
   formatMoney,
   formatNumberInput,
-  formatWholeNumber,
+  formatNumber,
   parseNumberInput
 } from "./numberFormat";
 
@@ -40,6 +40,13 @@ export default function SalaryToHourlyCalculator() {
       errors.weeksPerYear = "Enter paid weeks per year greater than zero.";
     }
 
+
+    if (weeklyHours > 168) errors.hoursPerWeek = "A week has at most 168 hours.";
+    if (paidWeeks > 52) errors.weeksPerYear = "Use up to 52 paid weeks for this annual estimate.";
+    if ([salary, hoursPerWeek, weeksPerYear].some(value => !Number.isFinite(parseNumberInput(value)))) {
+      errors.form = "Use nonnegative numbers with a decimal point. Check for extra symbols or misplaced commas.";
+    }
+
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setResults(null);
@@ -55,7 +62,7 @@ export default function SalaryToHourlyCalculator() {
       weekly: formatMoney(annualSalary / 52),
       monthly: formatMoney(annualSalary / 12),
       annual: formatMoney(annualSalary),
-      hoursPerYear: formatWholeNumber(annualHours)
+      hoursPerYear: formatNumber(annualHours)
     });
   }
 
@@ -68,19 +75,14 @@ export default function SalaryToHourlyCalculator() {
   }
 
   return (
-    <div className="calculator-block">
-      <h2>Salary to Hourly Calculator</h2>
-      <p>
-        Convert an annual salary into an estimated hourly wage based on your work schedule.
-      </p>
-
+    <div className="calculator-block" onChangeCapture={() => { setResults(null); setFieldErrors({}); }}>
       <div className="calc-grid">
         <div className="calc-panel">
           <h3>Enter Salary Details</h3>
 
           {Object.keys(fieldErrors).length > 0 && (
-            <div className="validation-alert">
-              Add the missing information below to calculate a complete salary-to-hourly estimate.
+            <div className="validation-alert" role="alert">
+              {Object.values(fieldErrors).join(" ")}
             </div>
           )}
 
@@ -155,7 +157,7 @@ export default function SalaryToHourlyCalculator() {
           </div>
         </div>
 
-        <div className="calc-panel">
+        <div className="calc-panel" aria-live="polite">
           <h3>Results</h3>
 
           {!results && <p className="muted">Enter your salary details and click calculate.</p>}

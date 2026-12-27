@@ -1,9 +1,32 @@
+import { useEffect } from "react";
+import { track } from "@vercel/analytics";
+
 type ResultActionsProps = {
   resultName: string;
+  csv?: (string | number)[][];
 };
 
-export default function ResultActions({ resultName }: ResultActionsProps) {
+export default function ResultActions({ resultName, csv }: ResultActionsProps) {
+  useEffect(() => {
+    track("Calculated", { tool: resultName });
+  }, [resultName]);
+
+  function download() {
+    if (!csv) return;
+    const data = csv.map(row => row.map(cell =>
+      '"' + String(cell).replaceAll('"','""') + '"'
+    ).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([data], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = resultName.replaceAll(" ", "-") + ".csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    track("CSV download", { tool: resultName });
+  }
+
   function printResult() {
+    track("Print opened", { tool: resultName });
     window.print();
   }
 
@@ -44,6 +67,7 @@ export default function ResultActions({ resultName }: ResultActionsProps) {
         }
       `}</style>
 
+      {csv && <button type="button" className="result-action-btn result-action-print" onClick={download}>Download CSV</button>}
       <button
         type="button"
         className="result-action-btn result-action-print"

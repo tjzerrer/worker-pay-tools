@@ -1,3 +1,4 @@
+import { shiftMinutes } from "./numberFormat";
 import { useMemo, useState } from "react";
 import ResultActions from "./ResultActions";
 import { formatMoney, formatNumber, formatNumberInput, parseNumberInput } from "./numberFormat";
@@ -51,11 +52,14 @@ export default function TimeCardCalculator() {
   }
 
   function addDay() {
+    if (days.length >= 7) return;
+    setTotalHours(""); setFieldErrors({});
     setDays((prev) => [...prev, emptyDay()]);
   }
 
   function removeDay(index: number) {
     if (days.length === 1) return;
+    setTotalHours(""); setFieldErrors({});
     setDays((prev) => prev.filter((_, i) => i !== index));
   }
 
@@ -80,8 +84,20 @@ export default function TimeCardCalculator() {
       errors.days = "Enter at least one day with a start and end time.";
     }
 
-    if (parseNumberInput(hourlyRate) <= 0) {
+    if (hourlyRate && parseNumberInput(hourlyRate) <= 0) {
       errors.hourlyRate = "Enter an hourly rate to estimate pay.";
+    }
+
+    for (const [index, day] of days.entries()) {
+      const rest = parseNumberInput(day.breakMinutes);
+      if (!Number.isFinite(rest) || (!day.start && rest > 0) ||
+          (day.start && day.end && rest >= shiftMinutes(day.start, day.end))) {
+        errors.days = `Day ${index+1} needs a distinct start and end with an unpaid break shorter than the shift.`;
+        break;
+      }
+    }
+    if ([hourlyRate].some(value => !Number.isFinite(parseNumberInput(value)))) {
+      errors.form = "Use nonnegative numbers with a decimal point. Check for extra symbols or misplaced commas.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -100,15 +116,7 @@ export default function TimeCardCalculator() {
     for (const day of completeDays) {
       if (!day.start || !day.end) continue;
 
-      const startTime = new Date(`1970-01-01T${day.start}:00`);
-      const endTime = new Date(`1970-01-01T${day.end}:00`);
-
-      let diff = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
-
-      if (diff < 0) diff += 24;
-
-      const breakHours = parseNumberInput(day.breakMinutes) / 60;
-      const finalHours = Math.max(diff - breakHours, 0);
+      const finalHours = (shiftMinutes(day.start, day.end) - parseNumberInput(day.breakMinutes)) / 60;
 
       total += finalHours;
       dailyRegularTotal += Math.min(finalHours, 8);
@@ -146,7 +154,7 @@ export default function TimeCardCalculator() {
       : "Overtime after 40 hours per week";
 
   return (
-    <div style={{ margin: "2rem 0" }}>
+    <div className="calculator-block" onChangeCapture={() => { setTotalHours(""); setBreakdown(null); setFieldErrors({}); }}>
       <style>{`
         .tc-wrap {
           margin-top: 1.5rem;
@@ -440,19 +448,16 @@ export default function TimeCardCalculator() {
         }
       `}</style>
 
-      <h2>Weekly Time Card Calculator</h2>
-      <p>Enter your hours for each day to calculate total weekly hours and estimated pay.</p>
-
       <div className="tc-wrap">
         <div className="tc-card">
           <h3 className="tc-heading">Enter Hours</h3>
           <p className="tc-subtle">
-            Leave unused days blank, or add and remove days as needed.
+            Use one row per day. Leave your rate blank to total hours only. An earlier end time means the following day.
           </p>
 
           {Object.keys(fieldErrors).length > 0 && (
-            <div className="tc-validation-alert">
-              Add the missing required information below to calculate a complete time card estimate.
+            <div className="tc-validation-alert" role="alert">
+              {Object.values(fieldErrors).join(" ")}
             </div>
           )}
 
@@ -460,7 +465,7 @@ export default function TimeCardCalculator() {
             <div>Day</div>
             <div>Start</div>
             <div>End</div>
-            <div>Break</div>
+            <div>Break (min)</div>
             <div></div>
           </div>
 
@@ -473,6 +478,7 @@ export default function TimeCardCalculator() {
                 <input
                   className={`tc-input${fieldErrors.days ? " tc-input-error" : ""}`}
                   type="time"
+                  aria-label={`Day ${i + 1} start time`}
                   value={day.start}
                   onChange={(e) => updateDay(i, "start", e.target.value)}
                 />
@@ -483,6 +489,7 @@ export default function TimeCardCalculator() {
                 <input
                   className={`tc-input${fieldErrors.days ? " tc-input-error" : ""}`}
                   type="time"
+                  aria-label={`Day ${i + 1} end time`}
                   value={day.end}
                   onChange={(e) => updateDay(i, "end", e.target.value)}
                 />
@@ -494,6 +501,7 @@ export default function TimeCardCalculator() {
                   className="tc-input"
                   type="text"
                   inputMode="decimal"
+                  aria-label={`Day ${i + 1} unpaid break in minutes`}
                   value={day.breakMinutes}
                   onChange={(e) =>
                     updateDay(i, "breakMinutes", formatNumberInput(e.target.value))
@@ -521,7 +529,7 @@ export default function TimeCardCalculator() {
           {fieldErrors.days && <small className="tc-error-message">{fieldErrors.days}</small>}
 
           <div className="tc-actions">
-            <button type="button" onClick={addDay} className="tc-secondary-btn">
+            <button type="button" disabled={days.length >= 7} onClick={addDay} className="tc-secondary-btn">
               Add Day
             </button>
 
@@ -536,7 +544,7 @@ export default function TimeCardCalculator() {
 
           <div className="tc-field">
             <label htmlFor="hourlyRate">
-              <strong>Hourly Rate ($)</strong>
+              <strong>Hourly Rate ($, optional)</strong>
             </label>
             <br />
             <input
@@ -592,7 +600,7 @@ export default function TimeCardCalculator() {
           </button>
         </div>
 
-        <div className="tc-card">
+        <div className="tc-card" aria-live="polite">
           <h3 className="tc-heading">Results</h3>
 
           {!totalHours && (
@@ -614,7 +622,7 @@ export default function TimeCardCalculator() {
 
                 <div className="tc-stat">
                   <div className="tc-stat-label">Estimated Pay</div>
-                  <div className="tc-stat-value">{grossPay}</div>
+                  <div className="tc-stat-value">{hourlyRate ? grossPay : "—"}</div>
                 </div>
               </div>
 
@@ -622,26 +630,19 @@ export default function TimeCardCalculator() {
                 <div className="tc-breakdown">
                   <p>Regular Hours: {breakdown.regularHours}</p>
                   <p>Overtime Hours: {breakdown.overtimeHours}</p>
-                  <p>Regular Pay: {breakdown.regularPay}</p>
-                  <p>Overtime Pay: {breakdown.overtimePay}</p>
+                  {hourlyRate && <><p>Regular Pay: {breakdown.regularPay}</p>
+                  <p>Overtime Pay: {breakdown.overtimePay}</p></>}
                 </div>
               )}
 
-              <div className="tc-total-pay">
-                <strong>Total Pay: {grossPay}</strong>
-              </div>
+              {!hourlyRate && <p>Enter an hourly rate to include estimated gross pay.</p>}
 
-              {breakdown && (
-                <div className="summary-panel">
-                  You entered <strong>{totalHours}</strong> total hours. Using{" "}
-                  <strong>{overtimeLabel.toLowerCase()}</strong>, this estimate
-                  includes <strong>{breakdown.regularHours}</strong> regular
-                  hours and <strong>{breakdown.overtimeHours}</strong> overtime
-                  hours for total gross pay of <strong>{grossPay}</strong>.
-                </div>
-              )}
-
-              <ResultActions resultName="time card result" />
+                            <ResultActions resultName="time card result" csv={[
+                ["Day","Start","End","Unpaid minutes","Hours"],
+                ...days.flatMap((d,i) => d.start && d.end ? [[i+1,d.start,d.end,parseNumberInput(d.breakMinutes),((shiftMinutes(d.start,d.end) - parseNumberInput(d.breakMinutes))/60).toFixed(4)]] : []),
+                ["Total hours",totalHours],["Rule",overtimeLabel],["Regular hours",breakdown?.regularHours ?? ""],["Overtime hours",breakdown?.overtimeHours ?? ""],
+                ...(hourlyRate ? [["Rate",parseNumberInput(hourlyRate)],["Gross pay",grossPay.replace(/[$,]/g,"")]] : [])
+              ]} />
             </>
           )}
         </div>

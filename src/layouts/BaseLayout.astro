@@ -29,7 +29,7 @@ const structuredDataList = structuredData
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index,follow" />
+    <meta name="robots" content={Astro.url.pathname.includes("/contact/thanks") ? "noindex,follow" : "index,follow"} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
     <meta property="og:site_name" content={site.name} />
@@ -1144,6 +1144,9 @@ const structuredDataList = structuredData
         }
       }
     </style>
+    <style is:global>
+      @import "./pay.css";
+    </style>
   </head>
   <body>
     <header class="site-header">
@@ -1155,6 +1158,7 @@ const structuredDataList = structuredData
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="/#tools">Tools</a>
           <a href="/#guides">Guides</a>
+          <a href="/team-time-tracking/">For teams</a>
         </nav>
       </div>
     </header>
@@ -1173,11 +1177,19 @@ const structuredDataList = structuredData
           <a href="/">Home</a>
           <a href="/#tools">Tools</a>
           <a href="/#guides">Guides</a>
+          <a href="/team-time-tracking/">For teams</a>
+          <a href="/about/">About &amp; privacy</a>
           <a href="/contact/">Contact</a>
         </nav>
       </div>
     </footer>
 
     <Analytics />
+    <script>
+      import { track } from "@vercel/analytics";
+      document.querySelectorAll<HTMLAnchorElement>("a[data-interest]").forEach(link => {
+        link.addEventListener("click", () => track("Resource click", { resource: link.dataset.interest! }));
+      });
+    </script>
   </body>
 </html>

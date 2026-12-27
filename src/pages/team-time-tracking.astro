@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const options = [
+  {name:"Clockify", link:import.meta.env.PUBLIC_CLOCKIFY_AFFILIATE_URL, direct:"https://clockify.me/features/", text:"If everyone starts at one shop, try a shared kiosk. Test how a supervisor corrects a missed punch, approves a week and exports hours."},
+  {name:"TimeCamp", link:import.meta.env.PUBLIC_TIMECAMP_AFFILIATE_URL, direct:"https://www.timecamp.com/all-features/", text:"If you bill by project, try logging two jobs for one client. Check whether approved hours flow into the invoice and how the budget report handles nonbillable time."}
+].map(option => ({...option, paid: /^https:\/\//.test(option.link ?? "")}));
+---
+<BaseLayout title="Time Tracking for Small Crews | CSV, Time Clock or App?" description="Choose between a free weekly wage CSV, a shared time clock and project time tracking. Compare costs and test approvals before paying for software.">
+  <section class="tool-page-intro">
+    <h1>How should a small crew track hours?</h1>
+    <p>Start with the part of your weekly routine that takes the most time.</p>
+  </section>
+  <section class="reference">
+    <h2>If you already have everyone’s hours</h2>
+    <p>Use the <a href="/tools/crew-labor-cost-calculator/">free crew calculator</a> and save a CSV for each workweek. Keep a separate, secure record of which row belongs to each person. For individual shifts, start with the <a href="/tools/time-card-calculator/">weekly time card</a>.</p>
+    <h2>When collecting hours takes too long</h2>
+    <p>Multiply the hours you could save each week by your time’s hourly value, then multiply by 52 and divide by 12. Saving half an hour a week at $24 per hour is worth about $52 a month. For six paid seats, a plan above $8.67 per seat would cost more than that time alone is worth.</p>
+    <p>These examples use the vendors’ published features. Check plan limits, export access and the full cost for your team before choosing.</p>
+    {options.map(option => <section>
+      <h3>{option.name}</h3><p>{option.text}</p>
+      {option.paid && <p><strong>Affiliate disclosure</strong> · We may earn a commission if you purchase through this link.</p>}
+      <a href={option.paid ? option.link : option.direct} rel={option.paid ? "sponsored nofollow" : undefined} data-interest={option.name}>View {option.name} features →</a>
+    </section>)}
+  </section>
+  <aside class="next-step">
+    <h2>Prefer a reusable spreadsheet?</h2>
+    <p>We’re considering a $29 workbook with weekly tabs, job totals and a printable crew summary. It’s still a proposal. Request one launch email with no payment or purchase commitment.</p>
+    <a href="/contact/?topic=crew-workbook" data-interest="Workbook interest">Request a launch notice →</a>
+  </aside>
+</BaseLayout>

@@ -2,6 +2,7 @@ export type Tool = {
   slug: string;
   title: string;
   description: string;
+  searchTitle: string;
   category: string;
   keywords: string[];
   relatedToolSlugs: string[];
@@ -12,7 +13,8 @@ export const tools: Tool[] = [
   {
     slug: "time-card-calculator",
     title: "Time Card Calculator",
-    description: "Track weekly work hours, unpaid breaks, overtime, and estimated gross pay.",
+    searchTitle: "Free Weekly Time Card Calculator with Breaks, Overtime & CSV",
+    description: "Add up to seven shifts, subtract breaks and check overtime. Print your time card or download a CSV, with or without pay.",
     category: "worker-pay",
     keywords: ["time card calculator", "hours worked calculator", "work hours"],
     relatedToolSlugs: [
@@ -26,7 +28,8 @@ export const tools: Tool[] = [
   {
     slug: "hours-worked-calculator",
     title: "Hours Worked Calculator",
-    description: "Calculate hours worked between start and end times, including overnight shifts and unpaid breaks.",
+    searchTitle: "Hours Worked Calculator with Breaks & Overnight Shifts",
+    description: "Enter clock-in and clock-out times and unpaid break minutes. Get decimal hours for a daytime or overnight shift.",
     category: "worker-pay",
     keywords: ["hours worked calculator", "hours between times"],
     relatedToolSlugs: ["time-card-calculator", "overtime-calculator", "net-pay-estimator"],
@@ -35,7 +38,8 @@ export const tools: Tool[] = [
   {
     slug: "overtime-calculator",
     title: "Overtime Calculator",
-    description: "Calculate overtime pay from hourly rate, total hours worked, overtime threshold, and multiplier.",
+    searchTitle: "Overtime Pay Calculator | Time and a Half & Double Time",
+    description: "Enter your rate and weekly hours to see regular pay, overtime pay and the extra premium. Choose 1.5×, 2× or a custom multiplier.",
     category: "worker-pay",
     keywords: ["overtime calculator", "overtime pay calculator"],
     relatedToolSlugs: [
@@ -49,7 +53,8 @@ export const tools: Tool[] = [
   {
     slug: "salary-to-hourly-calculator",
     title: "Salary to Hourly Calculator",
-    description: "Convert annual salary to hourly pay using your weekly hours and paid weeks per year.",
+    searchTitle: "Salary to Hourly Calculator | Annual Salary to Hourly Rate",
+    description: "Find your hourly rate from annual salary, hours per week and paid weeks. Compare schedules beyond the usual 2,080-hour year.",
     category: "worker-pay",
     keywords: ["salary to hourly calculator", "annual salary to hourly"],
     relatedToolSlugs: [
@@ -62,7 +67,8 @@ export const tools: Tool[] = [
   {
     slug: "hourly-to-salary-calculator",
     title: "Hourly to Salary Calculator",
-    description: "Convert hourly wage to annual salary, monthly pay, weekly pay, and daily pay.",
+    searchTitle: "Hourly to Salary Calculator | Weekly, Monthly & Annual Pay",
+    description: "Convert an hourly wage to yearly earnings. Compare two-week, twice-monthly and monthly pay, including part-time hours and unpaid weeks.",
     category: "worker-pay",
     keywords: ["hourly to salary calculator", "hourly wage to annual salary"],
     relatedToolSlugs: [
@@ -75,7 +81,8 @@ export const tools: Tool[] = [
   {
     slug: "paycheck-calculator",
     title: "Paycheck Calculator",
-    description: "Estimate gross pay, overtime pay, deductions, and take-home pay from weekly hours.",
+    searchTitle: "Weekly Paycheck Calculator with Overtime & Deductions",
+    description: "Estimate a weekly paycheck from your hourly rate, overtime and a deduction percentage you supply. See gross and take-home pay.",
     category: "worker-pay",
     keywords: ["paycheck calculator", "gross pay calculator"],
     relatedToolSlugs: [
@@ -89,7 +96,8 @@ export const tools: Tool[] = [
   {
     slug: "net-pay-estimator",
     title: "Net Pay Estimator",
-    description: "Estimate take-home pay from gross pay, deduction percentage, and fixed deductions.",
+    searchTitle: "Net Pay Calculator | Estimate Take-Home Pay from Gross Pay",
+    description: "Subtract a percentage and fixed deductions from one gross paycheck. Use your own withholding estimate or a recent pay stub.",
     category: "worker-pay",
     keywords: ["net pay calculator", "take home pay calculator", "deduction calculator"],
     relatedToolSlugs: [
@@ -98,5 +106,15 @@ export const tools: Tool[] = [
       "time-card-calculator"
     ],
     relatedGuideSlugs: ["gross-pay-vs-net-pay"]
+  },
+  {
+    slug: "crew-labor-cost-calculator",
+    title: "Crew Labor Cost Calculator",
+    searchTitle: "Crew Labor Cost Calculator | Multiple Workers & Overtime",
+    description: "Add weekly hours and hourly rates for up to 50 workers. Estimate gross wages with overtime per person and download a CSV.",
+    category: "worker-pay",
+    keywords: ["crew labor cost calculator", "multiple employee timesheet"],
+    relatedToolSlugs: ["time-card-calculator", "overtime-calculator", "hours-worked-calculator"],
+    relatedGuideSlugs: ["how-overtime-pay-works"]
   }
 ];

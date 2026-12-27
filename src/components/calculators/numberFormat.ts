@@ -1,20 +1,24 @@
+// Accept plain decimals and correctly grouped US numbers. Leave typos visible.
+export function validNumber(value: string) {
+  const clean = value.trim();
+  return clean === "" || (/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(clean)
+    && Number(clean.replace(/,/g, "")) <= 1e12);
+}
+
 export function parseNumberInput(value: string) {
-  const number = Number(value.replace(/,/g, "").trim());
-  return Number.isFinite(number) ? number : 0;
+  return validNumber(value) ? Number(value.replace(/,/g, "").trim()) : NaN;
 }
 
 export function formatNumberInput(value: string) {
-  const sanitized = value.replace(/,/g, "").replace(/[^\d.]/g, "");
-  if (!sanitized) return "";
+  return value.trim();
+}
 
-  const hasDecimal = sanitized.includes(".");
-  const [rawInteger, ...decimalParts] = sanitized.split(".");
-  const integer = (rawInteger || "0").replace(/^0+(?=\d)/, "");
-  const groupedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-  if (!hasDecimal) return groupedInteger;
-
-  return `${groupedInteger}.${decimalParts.join("")}`;
+export function shiftMinutes(start: string, end: string) {
+  const minutes = (time: string) => {
+    const [h,m] = time.split(":").map(Number);
+    return h * 60 + m;
+  };
+  return (minutes(end) - minutes(start) + 1440) % 1440;
 }
 
 export function formatNumber(value: number, fractionDigits = 2) {
