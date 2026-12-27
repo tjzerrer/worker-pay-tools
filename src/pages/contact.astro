@@ -101,10 +101,10 @@ const structuredData = [
     import { track } from "@vercel/analytics";
     if (new URLSearchParams(location.search).get("topic") === "crew-workbook") {
       const form = document.querySelector<HTMLFormElement>(".contact-form")!;
-      form.querySelector<HTMLInputElement>('[name="subject"]')!.value = "Crew workbook launch notice";
-      form.querySelector<HTMLTextAreaElement>("textarea")!.value = "Please email me once if the proposed $29 crew workbook becomes available.";
+      form.querySelector<HTMLInputElement>('[name="subject"]')!.value = "Payroll toolkit launch notice";
+      form.querySelector<HTMLTextAreaElement>("textarea")!.value = "Please email me once if the $29 Small Business Payroll Toolkit becomes available.";
       const fallback = document.querySelector<HTMLAnchorElement>("#contact-fallback")!;
-      fallback.href += "?subject=Crew%20workbook%20launch%20notice&body=" + encodeURIComponent("Please email me once if the proposed $29 crew workbook becomes available.");
+      fallback.href += "?subject=Payroll%20toolkit%20launch%20notice&body=" + encodeURIComponent("Please email me once if the $29 Small Business Payroll Toolkit becomes available.");
       fallback.addEventListener("click", () => track("Workbook email opened"));
       form.addEventListener("submit", () => track("Workbook submit attempt"));
     }

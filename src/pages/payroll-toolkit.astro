@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const configured = import.meta.env.PUBLIC_PAYHIP_PAYROLL_TOOLKIT_URL?.trim() || "";
+let checkout = "";
+try {
+  const u = new URL(configured);
+  if (u.protocol === "https:" && u.hostname === "payhip.com" && /^\/b\/[A-Za-z0-9]+\/?$/.test(u.pathname) && !u.username && !u.password) checkout = u.href;
+} catch {}
+const features = [
+  ["Payroll dashboard", "Choose 1–13 workweeks and review gross wages, overtime, paid leave, employer add-ons and labor costs."],
+  ["Employee directory", "Organize up to 30 employees by unique ID, name and optional department."],
+  ["Weekly payroll log", "Enter up to 260 employee-workweek records, with editable rates and overtime assumptions. Duplicate and incomplete entries are flagged."],
+  ["Pay calendar", "Build up to 52 weekly or biweekly periods, with planned pay dates and timesheet cutoffs."],
+  ["PTO balances", "Track opening, earned, used and adjusted leave hours by employee ID."],
+  ["Start guide", "Follow short setup instructions and a worked example to begin using the workbook."]
+];
+---
+<BaseLayout title="Small Business Payroll Toolkit | Excel Workbook" description="Organize employee workweeks, gross wages, estimated employer labor costs, PTO balances and a reusable payroll calendar in a six-sheet Excel workbook." socialImage="/products/payroll-toolkit-preview.png" socialImageAlt="Payroll workbook dashboard with fictional sample data">
+  <section class="tool-page-intro">
+    <a class="tool-page-kicker" href="/templates/">Templates and worksheets</a>
+    <h1>Small Business Payroll Toolkit</h1>
+    <p>A reusable Excel workbook for organizing hourly wages, PTO and estimated labor costs across pay periods.</p>
+  </section>
+  <section class="product-grid">
+    <article class="detail-card">
+      <h2>{checkout ? "$29" : "Planned launch price: $29"}</h2>
+      <p>One-time purchase of an editable .xlsx workbook. No macros or monthly subscription.</p>
+      {checkout ? <div class="quick-links"><a href={checkout} data-interest="payroll-toolkit-checkout" rel="noopener">Buy the toolkit on Payhip →</a></div> : <><p>Checkout is not yet available. Request a single launch notice; no payment or purchase commitment.</p><div class="quick-links"><a href="/contact/?topic=crew-workbook" data-interest="payroll-toolkit-launch">Request a launch notice →</a></div></>}
+      <p>Designed for hourly payroll estimates, not for filing taxes, calculating withholding, generating legal pay stubs or issuing wages.</p>
+      <a href="/templates/">Need a free worksheet? Browse the free templates.</a>
+    </article>
+    <article class="detail-card">
+      <a href="/products/payroll-toolkit-preview.png" aria-label="Open full-size workbook preview"><img src="/products/payroll-toolkit-preview.png" width="1247" height="604" alt="Payroll dashboard preview with fictional employees and sample wages" style="display:block;width:100%;height:auto;border:1px solid #d9e2ec;border-radius:10px" /></a>
+      <p>Dashboard preview with fictional figures. The customer workbook starts with empty employee and weekly payroll records.</p>
+    </article>
+  </section>
+  <section class="reference">
+    <h2>Six worksheets included</h2>
+    <ul class="resource-list">{features.map(([heading,description])=><li class="resource-card-link"><strong>{heading}</strong><span>{description}</span></li>)}</ul>
+    <h2>Is this right for your business?</h2>
+    <p>The workbook is intended for small teams with hourly workers who record one row per person per workweek. Save a new copy before the 260-row log is full. Overtime thresholds, rates and employer cost assumptions are editable; you remain responsible for confirming the rules and inputs that apply.</p>
+    <p>Compatible with Microsoft Excel .xlsx format. Calculation tests also ran in LibreOffice. The workbook is for personal or internal business use, not resale or redistribution.</p>
+    <h2>Try our free tools</h2>
+    <div class="quick-links"><a href="/tools/payroll-calendar-generator/">Payroll calendar generator</a><a href="/tools/crew-labor-cost-calculator/">Crew wage estimator</a><a href="/tools/labor-cost-percentage-calculator/">Labor cost percentage</a></div>
+  </section>
+</BaseLayout>
+
+<style>
+.product-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.45fr);gap:1rem;align-items:start;margin-bottom:1.25rem}
+@media(max-width:760px){.product-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
