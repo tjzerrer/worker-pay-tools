@@ -1,4 +1,5 @@
 ---
+import WorkTools from "../../components/calculators/WorkTools";
 import CrewCalculator from "../../components/calculators/CrewCalculator";
 import ToolNotes from "../../components/ToolNotes.astro";
 import ToolLayout from "../../layouts/ToolLayout.astro";
@@ -22,6 +23,7 @@ export function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
+const workTool = ["pay-raise-calculator","decimal-hours-calculator","pto-accrual-calculator"].includes(tool.slug);
 const toolUrl = `${site.url}/tools/${tool.slug}/`;
 const seoTitle = tool.searchTitle;
 const structuredData = [
@@ -71,7 +73,7 @@ const structuredData = [
 <ToolLayout
   tool={{ ...tool, title: seoTitle }}
   structuredData={structuredData}
-  socialImage={tool.slug === "crew-labor-cost-calculator" ? "/social/home.png" : `/social/tools/${tool.slug}.png`}
+  socialImage={workTool || tool.slug === "crew-labor-cost-calculator" ? "/social/home.png" : `/social/tools/${tool.slug}.png`}
   socialImageAlt={`${tool.title} social preview card`}
 >
   <section class="tool-page-intro">
@@ -95,6 +97,7 @@ const structuredData = [
   {tool.slug === "net-pay-estimator" && <NetPayCalculator client:load />}
 
   {tool.slug === "crew-labor-cost-calculator" && <CrewCalculator client:load />}
+  {workTool && <WorkTools slug={tool.slug} client:load />}
   <noscript>Enable JavaScript for interactive results. The examples below work without it.</noscript>
   <ToolNotes slug={tool.slug} />
   <RelatedTools currentSlug={tool.slug} />

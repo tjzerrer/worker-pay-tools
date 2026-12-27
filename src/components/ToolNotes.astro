@@ -20,6 +20,33 @@ const money = (n:number) => n.toLocaleString("en-US",{style:"currency", currency
   <a href="/team-time-tracking/" data-interest="Team guide">Compare time tracking options →</a>
 </aside>}
 <section class="reference">
+  {slug === "pay-raise-calculator" && <>
+    <h2>How much is a 5% raise at $20 an hour?</h2>
+    <p>Multiply $20 by 0.05 to get $1 more per hour. The new rate is <strong>$21 an hour</strong>. Working 40 hours for 52 paid weeks adds $2,080 a year, or $80 per check if you receive 26 equal checks.</p>
+    <table><caption>Annual gains at $20 per hour for 2,080 hours</caption>
+    <thead><tr><th>Raise</th><th>New hourly pay</th><th>Extra per year</th></tr></thead>
+    <tbody>{[2,3,4,5,6,10].map(p=><tr><th scope="row">{p}%</th><td>${(20*(1+p/100)).toFixed(2)}</td><td>{money(416*p)}</td></tr>)}</tbody></table>
+    <h3>How do I find my raise percentage from two salaries?</h3>
+    <p>Subtract your old salary from your new one, divide by the old salary and multiply by 100. A change from $50,000 to $54,000 is $4,000 divided by $50,000, or 8%. Select New pay to compare your own figures. If the new job requires longer hours, compare each offer in the <a href="/tools/salary-to-hourly-calculator/">salary to hourly calculator</a>.</p>
+  </>}
+  {slug === "decimal-hours-calculator" && <>
+    <h2>How to convert minutes to decimal hours</h2>
+    <p>Divide minutes by 60 and add the whole hours. For 7 hours and 45 minutes, 7 + 45 ÷ 60 gives <strong>7.75 hours</strong>. In reverse, 7.45 hours means 7 hours and 27 minutes because 0.45 × 60 is 27.</p>
+    <table><caption>Payroll conversion chart rounded to four places</caption><thead><tr><th>Minutes</th><th>Decimal hours</th><th>With 8 hours</th></tr></thead>
+    <tbody>{[1,5,6,10,12,15,20,25,30,35,40,45,50,55,59].map(m=><tr><th scope="row">{m}</th><td>{(m/60).toFixed(4)}</td><td>{(8+m/60).toFixed(4)}</td></tr>)}</tbody></table>
+    <h3>Why add the shifts before rounding?</h3>
+    <p>Three 20-minute tasks take one hour. Rounding each to 0.33 first gives 0.99 hours. Add the original minutes to avoid losing time. For clock-in and clock-out entries, use the <a href="/tools/time-card-calculator/">weekly time card</a>.</p>
+  </>}
+  {slug === "pto-accrual-calculator" && <>
+    <h2>How much PTO do I earn every two weeks?</h2>
+    <p>Divide your annual hours by the number of accrual periods. If you earn 15 eight-hour days each year, enter 120 hours. Across 26 periods that works out to <strong>4.6154 hours per period</strong>. Twice-monthly accrual gives 5 hours over each of 24 periods.</p>
+    <table><caption>Hours earned per period with equal accrual</caption>
+    <thead><tr><th>Annual hours</th><th>Weekly</th><th>Every 2 weeks</th><th>Monthly</th></tr></thead>
+    <tbody>{[40,80,120,160,200].map(h=><tr><th scope="row">{h}</th>{[52,26,12].map(f=><td>{(h/f).toFixed(2)}</td>)}</tr>)}</tbody></table>
+    <h3>Will I have enough hours for a week off?</h3>
+    <p>With 24 hours banked and four more credits of 120 ÷ 26 hours, you’ll have about 42.46 hours. Taking 40 leaves about 2.46. Check your employer’s actual credit dates, limits and carryover rules. If you receive all hours upfront, use your current balance and zero future periods.</p>
+  </>}
+  {["decimal-hours-calculator","pto-accrual-calculator"].includes(slug) && <p>Collecting hours from multiple people? <a href="/team-time-tracking/" data-interest="Team guide">Compare time tracking options for small teams</a>.</p>}
   {hourly && <>
     <h2>How much is $25 an hour per year?</h2>
     <p>At 40 hours a week for 52 paid weeks, $25 an hour is <strong>$52,000 a year</strong> before deductions. Two unpaid weeks reduce it to $50,000. At 30 hours for 52 weeks, it’s $39,000.</p>

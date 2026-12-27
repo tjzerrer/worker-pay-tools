@@ -56,3 +56,11 @@ button:disabled{opacity:.55;cursor:default}
 .shift-totals :is(td,th){padding:.4rem .15rem;border-bottom:1px solid var(--border)}
 .shift-totals thead{background:var(--soft)}
 .shift-totals th:first-child{text-align:left}
+.work-tools .calc-panel{min-width:0}
+.work-tools h2{margin-top:0;font-size:1.35rem}
+.work-tools .calc-field{margin:0 0 .85rem}
+.work-tools small,.work-tools .secondary-button[type=button]:not(.calc-actions *){display:block;margin-bottom:.9rem}
+.time-pair{display:flex;align-items:center;gap:.55rem}
+.time-pair label,.time-pair input{min-width:0;width:100%}
+.time-pair button{font:inherit;color:#803527;border:1px solid #d0dce1;background:white;border-radius:.5rem;padding:.5rem .8rem}
+@media(max-width:860px){body:has(.work-tools) .site-header{position:static}html:has(.work-tools){scroll-behavior:auto}}

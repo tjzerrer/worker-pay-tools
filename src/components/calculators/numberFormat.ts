@@ -35,5 +35,5 @@ export function formatWholeNumber(value: number) {
 }
 
 export function formatMoney(value: number) {
-  return `$${formatNumber(value, 2)}`;
+  return (value < 0 ? "−" : "") + "$" + formatNumber(Math.abs(value), 2);
 }
