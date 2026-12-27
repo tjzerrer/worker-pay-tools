@@ -26,6 +26,7 @@ const structuredDataList = structuredData
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    {Astro.url.pathname === "/" && <meta name="msvalidate.01" content="1B5CCA2BDC294829BC4037A8C0D35C26" />}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -1178,6 +1179,8 @@ const structuredDataList = structuredData
           <a href="/#tools">Tools</a>
           <a href="/#guides">Guides</a>
           <a href="/team-time-tracking/">For teams</a>
+          <a href="/templates/">Templates</a>
+          <a href="/embed/">Embed calculators</a>
           <a href="/about/">About &amp; privacy</a>
           <a href="/contact/">Contact</a>
         </nav>

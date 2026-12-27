@@ -1,0 +1,25 @@
+name: Notify IndexNow after production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: true
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: .last-indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            indexnow-
+      - run: node scripts/indexnow.mjs

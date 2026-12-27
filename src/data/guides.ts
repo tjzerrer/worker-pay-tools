@@ -212,5 +212,60 @@ export const guides: Guide[] = [
         ]
       }
     ]
+  },
+  {
+    slug:"25-dollars-an-hour-is-how-much-a-year", title:"$25 an Hour Is How Much a Year?",
+    description:"At $25 an hour, 40 paid hours a week for 52 weeks gives $52,000 before taxes. Compare part-time hours, unpaid leave and biweekly pay.",
+    category:"Work planning", relatedToolSlugs:["hourly-to-salary-calculator","paycheck-calculator"],
+    sections:[
+      {heading:"How much is each paycheck?",paragraphs:["Multiply your hourly rate by paid hours in the pay period. With two identical 40-hour weeks, that’s $2,000 every two weeks. If the same annual amount is split into 24 equal payments, it’s $2,166.67 twice a month, subject to rounding."],bullets:["8 paid hours → $200","40 paid hours → $1,000","Average month at $52,000 a year → $4,333.33"]},
+      {heading:"What if your schedule changes?",paragraphs:["At 32 hours a week for 52 weeks, pay falls to $41,600. At 40 hours with two unpaid weeks, it’s $50,000. Count paid vacation once. A paid holiday that replaces a normal shift doesn’t add another eight hours."],example:"For a rotating schedule of 36 hours one week and 40 the next, multiply 76 hours by 26 cycles and $25. The result is $49,400."},
+      {heading:"Compare the offer with a salary",paragraphs:["Divide the proposed salary by the hours you expect to work. A $55,000 offer spread over 45 hours for 52 weeks works out to roughly $23.50 per hour before benefits or additional pay. Compare leave, overtime treatment and insurance separately."]}
+    ]
+  },{
+    slug:"five-percent-pay-raise", title:"How Much Is a 5% Pay Raise?",
+    description:"A 5% raise adds $1.25 an hour to a $25 rate or $3,000 a year to a $60,000 salary. See the difference per check and in a partial year.",
+    category:"Work planning", relatedToolSlugs:["pay-raise-calculator","salary-to-hourly-calculator"],
+    sections:[
+      {heading:"Find the increase and the new rate",paragraphs:["Multiply current pay by 0.05 for the increase. Multiply it by 1.05 for the new rate. At $25 per hour, the new rate is $26.25. With 80 paid hours, the extra gross pay is $100."],bullets:["$18 per hour → $18.90, up $36 per 40 hours","$40,000 per year → $42,000, up $166.67 per average month","$60,000 per year → $63,000, up about $115.38 per check over 26 checks"]},
+      {heading:"Why the first check can be smaller",paragraphs:["A raise can start halfway through a pay period. Split your hours at the effective date and apply the new rate only to the later hours. Compare gross amounts before deductions."],example:"40 hours at $25 plus 40 at $26.25 gives $2,050. The next full 80-hour check at the new rate would be $2,100."},
+      {heading:"Two raises in a row",paragraphs:["Two consecutive 5% raises multiply pay by 1.05 twice. A $60,000 salary becomes $66,150, a total increase of 10.25%. Use the latest rate as the starting point each time."]}
+    ]
+  },{
+    slug:"working-hours-in-2027", title:"How Many Working Hours Are in 2027?",
+    description:"2027 has 261 Monday–Friday weekdays, or 2,088 hours at eight hours a day before holidays. See the monthly totals and adjust for leave.",
+    category:"Work planning", relatedToolSlugs:["annual-work-hours-calculator","fte-calculator","pto-accrual-calculator"],
+    sections:[
+      {heading:"Why the calendar gives eight extra hours",paragraphs:["The 365 days of 2027 include 52 complete weeks and one extra Friday. A Monday–Friday schedule therefore has 260 weekdays plus one. A Monday–Thursday schedule has just 208 scheduled days."]},
+      {heading:"Monthly weekday counts and hours",paragraphs:["Count eight hours per weekday. These totals include holidays that fall on scheduled workdays."],bullets:["January 21 (168 h) · February 20 (160 h) · March 23 (184 h)","April 22 (176 h) · May 21 (168 h) · June 22 (176 h)","July 22 (176 h) · August 22 (176 h) · September 22 (176 h)","October 21 (168 h) · November 22 (176 h) · December 23 (184 h)"]},
+      {heading:"Plan available hours separately from pay",paragraphs:["Mark the days your workplace actually closes. Use the observed date and remove overlaps with weekends or vacation. Paid leave reduces available project time but can still count toward paid hours."],example:"With 10 weekday closures and 15 separate vacation days, 236 working days remain. At eight hours each, that gives 1,888 hours for staffing."}
+    ]
+  },{
+    slug:"true-cost-of-an-employee",title:"How Much Does a $25-an-Hour Employee Cost?",
+    description:"Build an employee cost estimate from wages, employer expenses and usable hours. See how $25 an hour can translate to a $35 project cost.",
+    category:"Work planning", relatedToolSlugs:["employee-cost-calculator","crew-labor-cost-calculator"],
+    sections:[
+      {heading:"Start with actual annual wages",paragraphs:["A 40-hour schedule at $25 for 52 paid weeks costs $52,000 before employer expenses. Add any expected premiums or bonuses once. If vacation is already paid in those weeks, leave it in the wage figure."]},
+      {heading:"Add employer expenses",paragraphs:["Use employer statements for payroll costs, insurance, retirement contributions and benefits. Separate fixed expenses from costs that scale with wages. The figures below are illustrative budget inputs."],example:"$52,000 in wages plus $5,000 in employer payroll costs and $6,000 in benefits equals $63,000 annually, or $30.29 per paid hour over 2,080 hours."},
+      {heading:"Which hourly cost belongs in a quote?",paragraphs:["If only 1,800 hours are available for customer work after leave, training and administration, divide $63,000 by 1,800. That gives $35 per project hour. A 24-hour job absorbs $840 in labor before overhead or profit.","For a crew, enter each role at its own cost. If the rate already includes benefits, avoid adding a second benefits percentage."]}
+    ]
+  },{
+    slug:"clockify-vs-timecamp",title:"Clockify vs. TimeCamp for a Small Team",
+    description:"Test a shared clock, project billing and approvals with one sample shift before choosing a time tracker for a small crew or client team.",
+    category:"Work planning",relatedToolSlugs:["time-card-calculator","crew-labor-cost-calculator"],
+    sections:[
+      {heading:"For a shared clock, start with Clockify",paragraphs:["If everyone enters through the same shop, start with Clockify’s kiosk. Have two people clock in separately on one device. Ask a supervisor to fix a missed punch and check whether each worker can see only what they need."]},
+      {heading:"For client billing, start with TimeCamp",paragraphs:["Try TimeCamp’s project tracking, budget reports and timesheet approvals. Assign billable work and internal time to separate tasks. If using automatic tracking, check exactly what activity is recorded and who can view it.","Both products list reporting and invoicing. Check the current plan requirements for approvals, exports and your number of users before paying."]},
+      {heading:"Run the same trial in both tools",paragraphs:["Use fictional names. Record a 9 AM to 5 PM shift with a 30-minute unpaid lunch. Assign 5 hours to a client and 2.5 hours to administration. Approve the shift and export the report."],bullets:["Does the payroll export show 7.5 hours?","At $80 per billable hour, does the draft invoice show $400?","Can you correct an approved entry and see who changed it?"],example:"If your team spends 20 minutes a week reconciling errors at $30 an hour, the potential time saving is about $43 a month. Compare that with the full team subscription."}
+    ]
+  },{
+    slug:"small-team-payroll-checklist",title:"How to Prepare Timesheets for Small Business Payroll",
+    description:"Use a weekly checklist to catch missing shifts, check decimal hours and reconcile gross pay before sending a small team’s hours to payroll.",
+    category:"Work planning",relatedToolSlugs:["biweekly-timesheet-calculator","decimal-hours-calculator","overtime-calculator"],
+    sections:[
+      {heading:"Choose a record for the week",paragraphs:["For one shift per day, give each employee a weekly sheet. For two-week pay periods, keep one workweek per block. For split shifts, calculate each segment separately and keep both original records."]},
+      {heading:"Review exceptions before adding wages",paragraphs:["Flag missing punches, overnight end dates, duplicate entries and breaks already deducted by a time clock. Resolve discrepancies with the worker and record the correction."],bullets:["Convert 7 hours 45 minutes to 7.75 hours. Entering 7.45 loses 18 minutes.","Separate hours worked from leave and classify premium hours using the rules for your team.","Match each rate to the correct worker and effective date."]},
+      {heading:"Reconcile the export",paragraphs:["Compare the sum of approved hours with the imported hours before finalizing payroll. Keep the approved version in restricted storage. Use your payroll system for withholding and filing."],example:"Three regular-time entries of 32, 36 and 40 hours total 108 hours. At $20 per hour, the gross check figure for the group is $2,160. An export of $2,120 is short by two hours at that rate."}
+    ]
   }
 ];

@@ -1,4 +1,5 @@
 ---
+import { timecamp } from "../../data/referrals";
 import GuideLayout from "../../layouts/GuideLayout.astro";
 import { guides } from "../../data/guides";
 import { tools } from "../../data/tools";
@@ -77,7 +78,7 @@ const structuredData = [
 <GuideLayout
   guide={{ ...guide, title: seoTitle }}
   structuredData={structuredData}
-  socialImage={`/social/guides/${guide.slug}.png`}
+  socialImage={guide.category === "Work planning" ? "/social/home.png" : `/social/guides/${guide.slug}.png`}
   socialImageAlt={`${guide.title} guide social preview card`}
 >
   <article class="guide-article">
@@ -130,6 +131,8 @@ const structuredData = [
       </>
     ))}
 
+    {guide.slug === "clockify-vs-timecamp" && <aside class="reference"><h2>Check the features before you subscribe</h2><p><a href="https://clockify.me/features/">Clockify feature list</a> · <a href="https://www.timecamp.com/all-features/">TimeCamp feature list</a></p><p>We may earn a commission if you purchase through this link. <a href={timecamp} rel="sponsored nofollow" data-interest="timecamp-comparison">Try TimeCamp for your project team →</a></p></aside>}
+    {guide.category === "Work planning" && <div class="quick-links"><a href="/templates/">Get the free Excel workbook</a><a href="/templates/biweekly-timesheet/">Print a biweekly timesheet</a><a href="/team-time-tracking/">Compare team tools</a></div>}
     {relatedTools.length > 0 && (
       <section class="related-panel">
         <h2>Related Tools</h2>

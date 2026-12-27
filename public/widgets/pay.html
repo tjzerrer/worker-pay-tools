@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Time and Pay Tools</title>
+<style>*{box-sizing:border-box}body{font:16px/1.3 system-ui;margin:0;background:#f1faf8;color:#11344a;border-radius:16px;padding:16px}h1{font-size:20px;margin:0 0 12px}label{display:block;font-size:14px;margin-bottom:8px}input{display:block;margin-top:3px;width:100%;min-width:0;max-width:100%;font:inherit;font-size:16px;padding:6px;background:white;color:inherit;border:1px solid #91acae;border-radius:6px}output{display:block;color:white;background:#075f58;padding:10px;border-radius:8px;font-weight:700;overflow-wrap:anywhere}p{font-size:13px;margin:10px 0}</style></head><body>
+<h1></h1><form></form><output aria-live="polite"></output><p></p>
+<script>
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'}), hrs=n=>Number(n.toFixed(4))+' hours';
+const rate=['Hourly rate ($)',25,100000], options={
+hours:['Hours worked',[['Start','09:00'],['End','17:00'],['Unpaid minutes',30,1439,1]],'Earlier end times mean overnight. Enter a shift under 24 hours.',(a,b,c)=>{const m=(b-a+1440)%1440;return m>c?hrs((m-c)/60):'Check shift and break.'}],
+salary:['Annual gross pay',[rate,['Hours per week',40,168],['Paid weeks',52,53]],'Constant hourly rate. Excludes overtime premiums and taxes.',(a,b,c)=>money(a*b*c)+' / year'],
+raise:['Pay after raise',[rate,['Raise (%)',5,1000]],'New hourly rate before deductions.',(a,b)=>money(a*(1+b/100))+' / hour'],
+decimal:['Decimal hours',[['Whole hours',1,9999,1],['Minutes',30,59,1]],'Minutes are divided by 60. Rounded to four decimal places.',(a,b)=>hrs(a+b/60)],
+overtime:['Time and a half',[rate,['Overtime hours',5,168]],'Gross pay for the overtime hours only, at 1.5 times the base rate.',(a,b)=>money(a*1.5*b)]};
+const key=location.hash.slice(1),[title,fields,hint,calc]=Object.hasOwn(options,key)?options[key]:options.hours;
+const form=document.querySelector('form'), output=document.querySelector('output');
+document.querySelector('h1').textContent=document.title=title;document.querySelector('p').textContent=hint;
+const inputs=fields.map(([name,v,max,step])=>{const label=document.createElement('label'), el=document.createElement('input');label.textContent=name;el.type=max?'number':'time';el.required=true;if(max){el.min=0;el.max=max;el.step=step||'any'}el.value=v;label.append(el);form.append(label);return el});
+function update(){output.textContent=inputs.every(i=>i.validity.valid)?calc(...inputs.map(i=>i.type==='time'?i.valueAsNumber/60000:i.valueAsNumber)):'Enter valid values in every field.'}
+form.oninput=update;form.onsubmit=e=>e.preventDefault();update();
+</script></body></html>

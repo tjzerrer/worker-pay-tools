@@ -104,6 +104,7 @@ const structuredData = [
   {planning && <PlanningTools slug={tool.slug} client:load />}
   <noscript>Enable JavaScript for interactive results. The examples below work without it.</noscript>
   {planning ? <PlanningNotes slug={tool.slug} /> : <ToolNotes slug={tool.slug} />}
+  <div class="quick-links"><a href="/templates/">Free Excel timesheets and payroll worksheets</a><a href="/embed/">Add a calculator to your website</a></div>
   <RelatedTools currentSlug={tool.slug} />
   <RelatedGuides currentSlug={tool.slug} />
 </ToolLayout>

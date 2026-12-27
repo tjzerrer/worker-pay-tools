@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { timecamp } from "../../data/referrals";
+const tabs = [
+["Weekly time card","hours-worked","Enter one shift a day, Monday through Sunday. A 9 PM start, 6 AM finish and 30 unpaid minutes give 8.5 hours."],
+["Biweekly timesheet","biweekly-timesheet","Enter two consecutive weeks. The final row combines all 14 days. Keep each workweek separate when reviewing overtime."],
+["PTO tracker","pto-accrual","Use one copy per person per year. Put carryover in January’s adjustment column. A starting balance of 8 hours plus 10 earned less 4 used leaves 14 hours. Apply your own caps manually."],
+["Small business payroll","paycheck","Enter regular hours, overtime hours and base rate for each employee. At $20 per hour, 40 regular hours and 5 hours at time and a half give $950 gross. This model excludes deductions and special pay rules."],
+["Job labor cost","crew-labor-cost","Use one row per role and rate. Three people working 8 hours each at $25 per hour cost $600. Include benefits in the hourly rate if you want a fuller estimate."]
+];
+---
+<BaseLayout title="Free Excel Timesheets, PTO Tracker & Payroll Worksheets" description="Download one Excel workbook with weekly and biweekly time cards, a PTO tracker, gross payroll and labor cost worksheets. Print blank time cards for free.">
+<section class="tool-page-intro"><h1>Free timesheet and payroll templates</h1><p>One Excel workbook. Five worksheets. No signup or macros.</p>
+<div class="quick-links"><a href="/downloads/work-hours.xlsx" download data-interest="workbook">Download Excel workbook (.xlsx)</a><a href="/templates/weekly-timesheet/">Print weekly card</a><a href="/templates/biweekly-timesheet/">Print biweekly card</a></div></section>
+<section class="reference"><h2>Which sheet should I use?</h2>
+<p>Save a blank master and make a private copy for each pay period. Fill the gold cells. Use clock times such as 8:15 AM and enter breaks in minutes. If a row says “Check,” correct it before using the total.</p>
+{tabs.map(([name,slug,text])=><section><h3>{name}</h3><p>{text}</p><a href={`/tools/${slug}-calculator/`}>Check an example online →</a></section>)}
+</section>
+<section class="reference"><h2>When several people need to approve hours</h2><p>Start with the <a href="/guides/small-team-payroll-checklist/">weekly payroll checklist</a>. If you spend Fridays chasing corrections, <a href="/guides/clockify-vs-timecamp/">compare two time clocks</a> or <a href={timecamp} data-interest="timecamp-templates" rel="sponsored nofollow">try TimeCamp for project approvals</a>. We may earn a commission if you purchase through this link.</p></section>
+</BaseLayout>
