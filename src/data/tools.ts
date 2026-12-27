@@ -13,8 +13,8 @@ export const tools: Tool[] = [
   {
     slug: "time-card-calculator",
     title: "Time Card Calculator",
-    searchTitle: "Free Weekly Time Card Calculator with Breaks, Overtime & CSV",
-    description: "Add up to seven shifts, subtract breaks and check overtime. Print your time card or download a CSV, with or without pay.",
+    searchTitle: "Free Time Card Calculator with Overtime, Breaks & CSV",
+    description: "Build a weekly timesheet with daily or weekly overtime. Copy shifts, subtract breaks, then print or download a CSV with regular and overtime hours by day.",
     category: "worker-pay",
     keywords: ["time card calculator", "hours worked calculator", "work hours"],
     relatedToolSlugs: [
@@ -53,8 +53,8 @@ export const tools: Tool[] = [
   {
     slug: "salary-to-hourly-calculator",
     title: "Salary to Hourly Calculator",
-    searchTitle: "Salary to Hourly Calculator | Annual Salary to Hourly Rate",
-    description: "Find your hourly rate from annual salary, hours per week and paid weeks. Compare schedules beyond the usual 2,080-hour year.",
+    searchTitle: "Salary to Hourly Calculator | Weekly, Monthly or Annual Pay",
+    description: "Convert weekly, biweekly, monthly or annual gross pay to an hourly rate. Adjust hours and paid weeks to compare schedules.",
     category: "worker-pay",
     keywords: ["salary to hourly calculator", "annual salary to hourly"],
     relatedToolSlugs: [

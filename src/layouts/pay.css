@@ -50,3 +50,9 @@ button:disabled{opacity:.55;cursor:default}
   .tc-grid-head,.tc-grid-row{display:grid!important;grid-template-columns:1fr 2fr 2fr 1fr 0!important}
   .tc-mobile-label{display:none!important}
 }
+.calc-field select{width:100%;min-width:0;max-width:100%;border:1px solid var(--border-strong);padding:.75rem;border-radius:12px;font:inherit;background:white;color:var(--text)}
+.shift-totals{width:100%;text-align:right;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.78rem,2vw,.95rem)}
+.shift-totals caption{font-weight:700;text-align:left;margin:1rem 0 .5rem}
+.shift-totals :is(td,th){padding:.4rem .15rem;border-bottom:1px solid var(--border)}
+.shift-totals thead{background:var(--soft)}
+.shift-totals th:first-child{text-align:left}

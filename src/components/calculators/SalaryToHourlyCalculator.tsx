@@ -16,6 +16,7 @@ type Results = {
 };
 
 export default function SalaryToHourlyCalculator() {
+  const [period, setPeriod] = useState("Annual");
   const [salary, setSalary] = useState("");
   const [hoursPerWeek, setHoursPerWeek] = useState("40");
   const [weeksPerYear, setWeeksPerYear] = useState("52");
@@ -23,13 +24,13 @@ export default function SalaryToHourlyCalculator() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   function calculate() {
-    const annualSalary = parseNumberInput(salary);
+    const amount = parseNumberInput(salary);
     const weeklyHours = parseNumberInput(hoursPerWeek);
     const paidWeeks = parseNumberInput(weeksPerYear);
     const errors: Record<string, string> = {};
 
-    if (annualSalary <= 0) {
-      errors.salary = "Enter an annual salary to calculate an hourly wage.";
+    if (amount <= 0) {
+      errors.salary = "Enter a positive gross pay amount.";
     }
 
     if (weeklyHours <= 0) {
@@ -54,12 +55,14 @@ export default function SalaryToHourlyCalculator() {
     }
 
     setFieldErrors({});
+    const annualSalary = amount * (period === "Weekly" ? paidWeeks :
+      period === "Biweekly" ? paidWeeks / 2 : period === "Monthly" ? 12 : 1);
     const annualHours = weeklyHours * paidWeeks;
     const hourly = annualHours > 0 ? annualSalary / annualHours : 0;
 
     setResults({
       hourly: formatMoney(hourly),
-      weekly: formatMoney(annualSalary / 52),
+      weekly: formatMoney(annualSalary / paidWeeks),
       monthly: formatMoney(annualSalary / 12),
       annual: formatMoney(annualSalary),
       hoursPerYear: formatNumber(annualHours)
@@ -67,6 +70,7 @@ export default function SalaryToHourlyCalculator() {
   }
 
   function reset() {
+    setPeriod("Annual");
     setSalary("");
     setHoursPerWeek("40");
     setWeeksPerYear("52");
@@ -86,8 +90,17 @@ export default function SalaryToHourlyCalculator() {
             </div>
           )}
 
+          <label className="calc-field">
+            <span>Pay period</span>
+            <select value={period} onChange={e => { setPeriod(e.target.value); setSalary(""); }}>
+              <option>Annual</option>
+              <option>Monthly</option>
+              <option value="Biweekly">Biweekly (two paid weeks)</option>
+              <option>Weekly</option>
+            </select>
+          </label>
           <label className={`calc-field${fieldErrors.salary ? " has-error" : ""}`} htmlFor="annualSalary">
-            <span>Annual Salary ($)</span>
+            <span>{period} gross pay ($)</span>
             <input
               id="annualSalary"
               type="text"
@@ -171,11 +184,11 @@ export default function SalaryToHourlyCalculator() {
 
               <dl className="result-list">
                 <div>
-                  <dt>Weekly pay</dt>
+                  <dt>Per paid week</dt>
                   <dd>{results.weekly}</dd>
                 </div>
                 <div>
-                  <dt>Monthly pay</dt>
+                  <dt>Average monthly pay</dt>
                   <dd>{results.monthly}</dd>
                 </div>
                 <div>
@@ -189,7 +202,7 @@ export default function SalaryToHourlyCalculator() {
               </dl>
 
               <div className="summary-panel">
-                An annual salary of <strong>{results.annual}</strong> works out
+                Annual gross pay of <strong>{results.annual}</strong> works out
                 to about <strong>{results.hourly}</strong> per hour when spread
                 across <strong>{results.hoursPerYear}</strong> paid work hours
                 per year.
@@ -204,8 +217,7 @@ export default function SalaryToHourlyCalculator() {
       <section className="helper-panel">
         <h3>How we calculate this</h3>
         <p>
-          We multiply your weekly hours by paid weeks per year, then divide annual salary
-          by that total. The result is an hourly estimate for comparing salary and hourly offers.
+          Weekly gross pay divided by weekly hours gives the hourly equivalent. For a two-week paycheck we divide by twice those hours. For monthly pay we multiply by 12, then divide annual pay by hours per week times paid weeks. Use regular gross pay before deductions and exclude bonuses or overtime when comparing base rates.
         </p>
       </section>
     </div>

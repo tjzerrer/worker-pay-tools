@@ -32,6 +32,9 @@ const money = (n:number) => n.toLocaleString("en-US",{style:"currency", currency
     <p>This conversion pays every hour at the same rate. For extra shifts, use the <a href="/tools/overtime-calculator/">overtime calculator</a>.</p>
   </>}
   {salary && <>
+    <h2>How do I calculate my hourly rate from a weekly salary?</h2>
+    <p>Divide gross pay for one week by the hours that pay covers. For $900 a week, 40 hours gives <strong>$22.50 an hour</strong>. At 37.5 hours the same $900 gives <strong>$24 an hour</strong>. Choose Weekly above to try your schedule.</p>
+    <p>If your check covers two full weeks, choose Biweekly. A $1,800 check for two 40-hour weeks works out to $22.50 per hour. For two checks per month, add both amounts and choose Monthly.</p>
     <h2>What is a $60,000 salary per hour?</h2>
     <p>At 40 hours per week over 52 weeks, $60,000 divided by 2,080 hours is <strong>$28.85 per hour</strong>. At 45 hours a week, the same salary works out to $25.64 per hour.</p>
     <p>To compare the time two jobs require, use the weeks you expect to work in each. For a paid-hour equivalent, include paid vacation. This comparison cannot determine overtime eligibility.</p>
@@ -60,6 +63,9 @@ const money = (n:number) => n.toLocaleString("en-US",{style:"currency", currency
     <p>Two hours before midnight plus six after midnight makes eight hours. A 30-minute unpaid break leaves <strong>7.5 hours</strong>. For a 15-minute break, the result is 7.75. Divide remaining minutes by 60 to get the decimal part.</p>
   </>}
   {card && <>
+    <h2>How to fill out a weekly timesheet with overtime</h2>
+    <p>Start with the first day of your workweek. For five identical shifts, enter 8 a.m. to 5 p.m. with a 30-minute unpaid break on day 1 and copy it to blank days. Each shift adds 8.5 hours. Under the weekly rule, the last 2.5 hours on day 5 are overtime.</p>
+    <p>At $20 per hour, the first 40 hours pay $800 and the extra 2.5 hours pay $75 at time and a half. Check for <strong>$875 gross</strong> before printing. For a two-week pay period, save each workweek separately.</p>
     <h2>How do daily and weekly overtime compare?</h2>
     <p>Four 10-hour days total 40 hours. The weekly option counts 40 regular hours. The daily option counts 32 regular and 8 overtime hours. At $20 per hour, that’s $800 versus $880. Each option models one rule in isolation.</p>
   </>}

@@ -51,6 +51,13 @@ export default function TimeCardCalculator() {
     );
   }
 
+  function copyFirstShift() {
+    setDays(rows => rows.map(row => !row.start && !row.end && parseNumberInput(row.breakMinutes) === 0
+      ? { ...rows[0] } : row));
+    setTotalHours("");
+    setFieldErrors({});
+  }
+
   function addDay() {
     if (days.length >= 7) return;
     setTotalHours(""); setFieldErrors({});
@@ -72,6 +79,18 @@ export default function TimeCardCalculator() {
     setBreakdown(null);
     setFieldErrors({});
   }
+
+  // Use the same unrounded daily figures for the summary, table and CSV.
+  let elapsedMinutes = 0;
+  const daily = days.flatMap((d,i) => {
+    if (!d.start || !d.end) return [];
+    const rest = parseNumberInput(d.breakMinutes);
+    const minutes = shiftMinutes(d.start,d.end) - rest;
+    const limit = overtimeRule === "daily8" ? 480 : Math.max(0,2400 - elapsedMinutes);
+    const regular = Math.min(minutes,limit);
+    elapsedMinutes += minutes;
+    return [{day:i+1, start:d.start, end:d.end, rest, hours:minutes/60, regular:regular/60, ot:(minutes-regular)/60}];
+  });
 
   function calculate() {
     const completeDays = days.filter((day) => day.start && day.end);
@@ -109,24 +128,9 @@ export default function TimeCardCalculator() {
     }
 
     setFieldErrors({});
-    let total = 0;
-    let dailyRegularTotal = 0;
-    let dailyOvertimeTotal = 0;
-
-    for (const day of completeDays) {
-      if (!day.start || !day.end) continue;
-
-      const finalHours = (shiftMinutes(day.start, day.end) - parseNumberInput(day.breakMinutes)) / 60;
-
-      total += finalHours;
-      dailyRegularTotal += Math.min(finalHours, 8);
-      dailyOvertimeTotal += Math.max(finalHours - 8, 0);
-    }
-
-    const overtimeHours =
-      overtimeRule === "daily8" ? dailyOvertimeTotal : Math.max(total - 40, 0);
-    const regularHours =
-      overtimeRule === "daily8" ? dailyRegularTotal : Math.min(total, 40);
+    const total = elapsedMinutes / 60;
+    const regularHours = daily.reduce((sum,d) => sum+d.regular,0);
+    const overtimeHours = daily.reduce((sum,d) => sum+d.ot,0);
     const rate = parseNumberInput(hourlyRate);
 
     const regularPay = regularHours * rate;
@@ -529,6 +533,10 @@ export default function TimeCardCalculator() {
           {fieldErrors.days && <small className="tc-error-message">{fieldErrors.days}</small>}
 
           <div className="tc-actions">
+            <button type="button" className="tc-secondary-btn" onClick={copyFirstShift}
+              disabled={!days[0].start || !days[0].end || !days.some(d => !d.start && !d.end && parseNumberInput(d.breakMinutes) === 0)}>
+              Copy day 1 to blank days
+            </button>
             <button type="button" disabled={days.length >= 7} onClick={addDay} className="tc-secondary-btn">
               Add Day
             </button>
@@ -637,9 +645,14 @@ export default function TimeCardCalculator() {
 
               {!hourlyRate && <p>Enter an hourly rate to include estimated gross pay.</p>}
 
-                            <ResultActions resultName="time card result" csv={[
-                ["Day","Start","End","Unpaid minutes","Hours"],
-                ...days.flatMap((d,i) => d.start && d.end ? [[i+1,d.start,d.end,parseNumberInput(d.breakMinutes),((shiftMinutes(d.start,d.end) - parseNumberInput(d.breakMinutes))/60).toFixed(4)]] : []),
+              <table className="shift-totals">
+                <caption>Paid hours by day</caption>
+                <thead><tr><th>Day</th><th>Regular</th><th>Overtime</th><th>Total</th></tr></thead>
+                <tbody>{daily.map(d => <tr key={d.day}><th scope="row">{d.day}</th><td>{formatNumber(d.regular)}</td><td>{formatNumber(d.ot)}</td><td>{formatNumber(d.hours)}</td></tr>)}</tbody>
+              </table>
+              <ResultActions resultName="time card result" csv={[
+                ["Day","Start","End","Unpaid minutes","Hours","Regular hours","Overtime hours"],
+                ...daily.map(d => [d.day,d.start,d.end,d.rest,d.hours.toFixed(4),d.regular.toFixed(4),d.ot.toFixed(4)]),
                 ["Total hours",totalHours],["Rule",overtimeLabel],["Regular hours",breakdown?.regularHours ?? ""],["Overtime hours",breakdown?.overtimeHours ?? ""],
                 ...(hourlyRate ? [["Rate",parseNumberInput(hourlyRate)],["Gross pay",grossPay.replace(/[$,]/g,"")]] : [])
               ]} />
