@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import {payrollCalendar,freelance,laborPercentage,utilization} from "../src/components/calculators/business.ts";
+const cal=payrollCalendar(2027,"biweekly","2026-12-12",7,2);
+assert.equal(cal.length,27);assert.equal(cal[0].payday,"2027-01-01");assert.match(cal[0].note,/federal holiday/);assert.equal(cal.at(-1).payday,"2027-12-31");
+assert.equal(payrollCalendar(2027,"biweekly","2026-12-19",7,2).length,26);
+assert.equal(payrollCalendar(2027,"weekly","2026-12-19",7,2).length,53);
+assert.equal(payrollCalendar(2027,"monthly","2026-12-19",0,0).length,12);
+assert.equal(payrollCalendar(2028,"semimonthly","2027-12-19",0,0).find(x=>x.start==="2028-02-16").end,"2028-02-29");
+assert.equal(payrollCalendar(2027,"semimonthly","2026-12-19",5,3).length,24);
+assert.throws(()=>payrollCalendar(2027,"weekly","2027-02-30",7,2));assert.throws(()=>payrollCalendar(2027,"weekly","2027-01-01",-1,2));
+assert.equal(freelance(60000,12000,48,40,75).rate,50);assert.throws(()=>freelance(1,0,0,40,80));assert.throws(()=>freelance(1,0,52,40,101));
+assert.equal(laborPercentage(18000,4000,100000,20).percent,22);assert.equal(laborPercentage(18000,4000,100000,20).gap,2000);assert.throws(()=>laborPercentage(2,0,0,30));
+assert.equal(utilization(160,112,80,100).percent,70);assert.equal(utilization(160,112,80,100).opportunity,1600);assert.equal(utilization(160,140,80,100).additional,0);assert.throws(()=>utilization(100,101,80,100));
+console.log("Business calculator checks passed (calendar schedules, leap day, invalid inputs, rates, margins and billable hours)");

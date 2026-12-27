@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-search.mjs && node --experimental-strip-types scripts/check-planning.mjs && node scripts/check-resources.mjs",
+    "build": "astro build && node scripts/check-search.mjs && node --experimental-strip-types scripts/check-planning.mjs && node scripts/check-resources.mjs && node --experimental-strip-types scripts/check-business.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

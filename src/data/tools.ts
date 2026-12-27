@@ -264,5 +264,73 @@ export const tools: Tool[] = [
     "relatedGuideSlugs": [
       "how-to-calculate-work-hours"
     ]
-  }
+  },
+{
+  "slug": "payroll-calendar-generator",
+  "title": "Payroll Calendar Generator",
+  "searchTitle": "2027 Payroll Calendar Generator | Weekly & Biweekly Paydays",
+  "description": "Build a weekly, biweekly, semimonthly or monthly payroll schedule with timesheet deadlines, weekend and US federal holiday flags, and CSV export.",
+  "category": "business",
+  "keywords": [
+    "payroll calendar generator"
+  ],
+  "relatedToolSlugs": [
+    "biweekly-timesheet-calculator",
+    "time-card-calculator",
+    "freelance-hourly-rate-calculator",
+    "labor-cost-percentage-calculator",
+    "billable-utilization-calculator"
+  ]
+},
+{
+  "slug": "freelance-hourly-rate-calculator",
+  "title": "Freelance Hourly Rate Calculator",
+  "searchTitle": "Freelance Hourly Rate Calculator | Billable Hours & Expenses",
+  "description": "Find the hourly billing rate needed to cover annual business expenses and your desired pre-tax income, adjusting for nonbillable work.",
+  "category": "business",
+  "keywords": [
+    "freelance hourly rate calculator"
+  ],
+  "relatedToolSlugs": [
+    "annual-work-hours-calculator",
+    "hourly-to-salary-calculator",
+    "payroll-calendar-generator",
+    "labor-cost-percentage-calculator",
+    "billable-utilization-calculator"
+  ]
+},
+{
+  "slug": "labor-cost-percentage-calculator",
+  "title": "Labor Cost Percentage Calculator",
+  "searchTitle": "Labor Cost Percentage Calculator | Wages, Benefits & Revenue",
+  "description": "Compare wages and employer costs with revenue for the same period. Calculate labor cost percentage and the difference from your own budget target.",
+  "category": "business",
+  "keywords": [
+    "labor cost percentage calculator"
+  ],
+  "relatedToolSlugs": [
+    "employee-cost-calculator",
+    "crew-labor-cost-calculator",
+    "payroll-calendar-generator",
+    "freelance-hourly-rate-calculator",
+    "billable-utilization-calculator"
+  ]
+},
+{
+  "slug": "billable-utilization-calculator",
+  "title": "Billable Utilization Calculator",
+  "searchTitle": "Billable Utilization Calculator | Billable Hours & Revenue",
+  "description": "Compare billable hours to available hours and estimate the additional billable time and gross revenue needed to reach your target.",
+  "category": "business",
+  "keywords": [
+    "billable utilization calculator"
+  ],
+  "relatedToolSlugs": [
+    "freelance-hourly-rate-calculator",
+    "fte-calculator",
+    "payroll-calendar-generator",
+    "freelance-hourly-rate-calculator",
+    "labor-cost-percentage-calculator"
+  ]
+}
 ];

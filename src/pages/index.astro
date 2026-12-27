@@ -58,7 +58,8 @@ const structuredData = [
     {[
       {name:"Hours and timesheets",slugs:["time-card-calculator","biweekly-timesheet-calculator","hours-worked-calculator","decimal-hours-calculator","annual-work-hours-calculator","pto-accrual-calculator"]},
       {name:"Wages and paychecks",slugs:["overtime-calculator","time-and-a-half-calculator","hourly-to-salary-calculator","salary-to-hourly-calculator","pay-raise-calculator","paycheck-calculator","net-pay-estimator"]},
-      {name:"Staffing and hiring costs",slugs:["employee-cost-calculator","fte-calculator","crew-labor-cost-calculator"]}
+      {name:"Staffing and hiring costs",slugs:["employee-cost-calculator","fte-calculator","crew-labor-cost-calculator","labor-cost-percentage-calculator"]},
+      {name:"Payroll and freelance planning",slugs:["payroll-calendar-generator","freelance-hourly-rate-calculator","billable-utilization-calculator"]}
     ].map(({name,slugs}) => <section class="tool-group"><h3>{name}</h3>
     <ul class="resource-list">
       {slugs.map(slug => tools.find(t => t.slug === slug)!).map((tool) => (

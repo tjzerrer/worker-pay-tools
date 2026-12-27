@@ -1,4 +1,6 @@
 ---
+import BusinessTools from "../../components/calculators/BusinessTools";
+import BusinessNotes from "../../components/BusinessNotes.astro";
 import PlanningTools from "../../components/calculators/PlanningTools";
 import PlanningNotes from "../../components/PlanningNotes.astro";
 import WorkTools from "../../components/calculators/WorkTools";
@@ -25,6 +27,7 @@ export function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
+const business = tool.category === "business";
 const workTool = ["pay-raise-calculator","decimal-hours-calculator","pto-accrual-calculator"].includes(tool.slug);
 const planning = ["annual-work-hours-calculator", "time-and-a-half-calculator", "biweekly-timesheet-calculator", "employee-cost-calculator", "fte-calculator"].includes(tool.slug);
 const toolUrl = `${site.url}/tools/${tool.slug}/`;
@@ -76,7 +79,7 @@ const structuredData = [
 <ToolLayout
   tool={{ ...tool, title: seoTitle }}
   structuredData={structuredData}
-  socialImage={planning || workTool || tool.slug === "crew-labor-cost-calculator" ? "/social/home.png" : `/social/tools/${tool.slug}.png`}
+  socialImage={business || planning || workTool || tool.slug === "crew-labor-cost-calculator" ? "/social/home.png" : `/social/tools/${tool.slug}.png`}
   socialImageAlt={`${tool.title} social preview card`}
 >
   <section class="tool-page-intro">
@@ -102,8 +105,9 @@ const structuredData = [
   {tool.slug === "crew-labor-cost-calculator" && <CrewCalculator client:load />}
   {workTool && <WorkTools slug={tool.slug} client:load />}
   {planning && <PlanningTools slug={tool.slug} client:load />}
+  {business && <BusinessTools slug={tool.slug} client:load />}
   <noscript>Enable JavaScript for interactive results. The examples below work without it.</noscript>
-  {planning ? <PlanningNotes slug={tool.slug} /> : <ToolNotes slug={tool.slug} />}
+  {business ? <BusinessNotes slug={tool.slug} /> : planning ? <PlanningNotes slug={tool.slug} /> : <ToolNotes slug={tool.slug} />}
   <div class="quick-links"><a href="/templates/">Free Excel timesheets and payroll worksheets</a><a href="/embed/">Add a calculator to your website</a></div>
   <RelatedTools currentSlug={tool.slug} />
   <RelatedGuides currentSlug={tool.slug} />
