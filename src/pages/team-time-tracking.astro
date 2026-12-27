@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 const options = [
   {name:"Clockify", link:import.meta.env.PUBLIC_CLOCKIFY_AFFILIATE_URL, direct:"https://clockify.me/features/", text:"If everyone starts at one shop, try a shared kiosk. Test how a supervisor corrects a missed punch, approves a week and exports hours."},
-  {name:"TimeCamp", link:import.meta.env.PUBLIC_TIMECAMP_AFFILIATE_URL, direct:"https://www.timecamp.com/all-features/", text:"If you bill by project, try logging two jobs for one client. Check whether approved hours flow into the invoice and how the budget report handles nonbillable time."}
+  {name:"TimeCamp", link:"https://www.timecamp.com/r/t8y4sk2h/", direct:"https://www.timecamp.com/all-features/", text:"If you bill by project, try logging two jobs for one client. Check whether approved hours flow into the invoice and how the budget report handles nonbillable time."}
 ].map(option => ({...option, paid: /^https:\/\//.test(option.link ?? "")}));
 ---
 <BaseLayout title="Time Tracking for Small Crews | CSV, Time Clock or App?" description="Choose between a free weekly wage CSV, a shared time clock and project time tracking. Compare costs and test approvals before paying for software.">
@@ -19,7 +19,7 @@ const options = [
     {options.map(option => <section>
       <h3>{option.name}</h3><p>{option.text}</p>
       {option.paid && <p><strong>Affiliate disclosure</strong> · We may earn a commission if you purchase through this link.</p>}
-      <a href={option.paid ? option.link : option.direct} rel={option.paid ? "sponsored nofollow" : undefined} data-interest={option.name}>View {option.name} features →</a>
+      <a href={option.paid ? option.link : option.direct} rel={option.paid ? "sponsored nofollow" : undefined} data-interest={option.name}>{option.name === "TimeCamp" ? "Explore TimeCamp →" : `View ${option.name} features →`}</a>
     </section>)}
   </section>
   <aside class="next-step">
