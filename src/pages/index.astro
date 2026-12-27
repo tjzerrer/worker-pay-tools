@@ -55,8 +55,13 @@ const structuredData = [
       </div>
     </div>
 
+    {[
+      {name:"Hours and timesheets",slugs:["time-card-calculator","biweekly-timesheet-calculator","hours-worked-calculator","decimal-hours-calculator","annual-work-hours-calculator","pto-accrual-calculator"]},
+      {name:"Wages and paychecks",slugs:["overtime-calculator","time-and-a-half-calculator","hourly-to-salary-calculator","salary-to-hourly-calculator","pay-raise-calculator","paycheck-calculator","net-pay-estimator"]},
+      {name:"Staffing and hiring costs",slugs:["employee-cost-calculator","fte-calculator","crew-labor-cost-calculator"]}
+    ].map(({name,slugs}) => <section class="tool-group"><h3>{name}</h3>
     <ul class="resource-list">
-      {tools.map((tool) => (
+      {slugs.map(slug => tools.find(t => t.slug === slug)!).map((tool) => (
         <li>
           <a class="resource-card-link" href={`/tools/${tool.slug}/`}>
             <strong>{tool.title}</strong>
@@ -65,6 +70,7 @@ const structuredData = [
         </li>
       ))}
     </ul>
+    </section>)}
   </section>
 
   <section id="guides" class="section-block" aria-labelledby="guides-heading" style="margin-top: 1.25rem;">

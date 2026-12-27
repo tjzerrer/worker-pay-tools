@@ -17,7 +17,7 @@ export const tools: Tool[] = [
     description: "Build a weekly timesheet with daily or weekly overtime. Copy shifts, subtract breaks, then print or download a CSV with regular and overtime hours by day.",
     category: "worker-pay",
     keywords: ["time card calculator", "hours worked calculator", "work hours"],
-    relatedToolSlugs: ["pto-accrual-calculator", "decimal-hours-calculator",
+    relatedToolSlugs: ["fte-calculator","biweekly-timesheet-calculator","time-and-a-half-calculator","pto-accrual-calculator", "decimal-hours-calculator",
       "hours-worked-calculator",
       "overtime-calculator",
       "paycheck-calculator",
@@ -32,7 +32,7 @@ export const tools: Tool[] = [
     description: "Enter clock-in and clock-out times and unpaid break minutes. Get decimal hours for a daytime or overnight shift.",
     category: "worker-pay",
     keywords: ["hours worked calculator", "hours between times"],
-    relatedToolSlugs: ["decimal-hours-calculator", "time-card-calculator", "overtime-calculator", "net-pay-estimator"],
+    relatedToolSlugs: ["biweekly-timesheet-calculator","decimal-hours-calculator", "time-card-calculator", "overtime-calculator", "net-pay-estimator"],
     relatedGuideSlugs: ["how-to-calculate-work-hours"]
   },
   {
@@ -42,7 +42,7 @@ export const tools: Tool[] = [
     description: "Enter your rate and weekly hours to see regular pay, overtime pay and the extra premium. Choose 1.5×, 2× or a custom multiplier.",
     category: "worker-pay",
     keywords: ["overtime calculator", "overtime pay calculator"],
-    relatedToolSlugs: [
+    relatedToolSlugs: ["time-and-a-half-calculator",
       "time-card-calculator",
       "hours-worked-calculator",
       "paycheck-calculator",
@@ -57,7 +57,7 @@ export const tools: Tool[] = [
     description: "Convert weekly, biweekly, monthly or annual gross pay to an hourly rate. Adjust hours and paid weeks to compare schedules.",
     category: "worker-pay",
     keywords: ["salary to hourly calculator", "annual salary to hourly"],
-    relatedToolSlugs: ["pay-raise-calculator",
+    relatedToolSlugs: ["employee-cost-calculator","annual-work-hours-calculator","pay-raise-calculator",
       "hourly-to-salary-calculator",
       "paycheck-calculator",
       "net-pay-estimator"
@@ -71,7 +71,7 @@ export const tools: Tool[] = [
     description: "Convert an hourly wage to yearly earnings. Compare two-week, twice-monthly and monthly pay, including part-time hours and unpaid weeks.",
     category: "worker-pay",
     keywords: ["hourly to salary calculator", "hourly wage to annual salary"],
-    relatedToolSlugs: ["pto-accrual-calculator", "pay-raise-calculator",
+    relatedToolSlugs: ["employee-cost-calculator","annual-work-hours-calculator","pto-accrual-calculator", "pay-raise-calculator",
       "salary-to-hourly-calculator",
       "paycheck-calculator",
       "net-pay-estimator"
@@ -85,7 +85,7 @@ export const tools: Tool[] = [
     description: "Estimate a weekly paycheck from your hourly rate, overtime and a deduction percentage you supply. See gross and take-home pay.",
     category: "worker-pay",
     keywords: ["paycheck calculator", "gross pay calculator"],
-    relatedToolSlugs: ["pay-raise-calculator",
+    relatedToolSlugs: ["time-and-a-half-calculator","pay-raise-calculator",
       "time-card-calculator",
       "overtime-calculator",
       "salary-to-hourly-calculator",
@@ -114,7 +114,7 @@ export const tools: Tool[] = [
     description: "Add weekly hours and hourly rates for up to 50 workers. Estimate gross wages with overtime per person and download a CSV.",
     category: "worker-pay",
     keywords: ["crew labor cost calculator", "multiple employee timesheet"],
-    relatedToolSlugs: ["decimal-hours-calculator", "time-card-calculator", "overtime-calculator", "hours-worked-calculator"],
+    relatedToolSlugs: ["fte-calculator","employee-cost-calculator","decimal-hours-calculator", "time-card-calculator", "overtime-calculator", "hours-worked-calculator"],
     relatedGuideSlugs: ["how-overtime-pay-works"]
   },
   {
@@ -144,7 +144,7 @@ export const tools: Tool[] = [
     "keywords": [
       "decimal hours calculator"
     ],
-    "relatedToolSlugs": [
+    "relatedToolSlugs": ["biweekly-timesheet-calculator",
       "time-card-calculator",
       "hours-worked-calculator",
       "crew-labor-cost-calculator"
@@ -162,12 +162,107 @@ export const tools: Tool[] = [
     "keywords": [
       "pto accrual calculator"
     ],
-    "relatedToolSlugs": [
+    "relatedToolSlugs": ["fte-calculator","annual-work-hours-calculator",
       "time-card-calculator",
       "hourly-to-salary-calculator"
     ],
     "relatedGuideSlugs": [
       "salary-vs-hourly-pay"
+    ]
+  },
+  {
+    "slug": "annual-work-hours-calculator",
+    "title": "Annual Work Hours Calculator",
+    "searchTitle": "How Many Work Hours in a Year? Calendar & PTO Calculator",
+    "description": "Count workdays in any year for your schedule. Subtract holidays, vacation and unpaid days to compare hours worked with hours paid.",
+    "category": "worker-pay",
+    "keywords": [
+      "annual work hours calculator"
+    ],
+    "relatedToolSlugs": [
+      "hourly-to-salary-calculator",
+      "pto-accrual-calculator",
+      "salary-to-hourly-calculator",
+      "employee-cost-calculator"
+    ],
+    "relatedGuideSlugs": [
+      "salary-vs-hourly-pay"
+    ]
+  },
+  {
+    "slug": "time-and-a-half-calculator",
+    "title": "Time and a Half Calculator",
+    "searchTitle": "Time and a Half Calculator | 1.5\u00d7 Hourly Rate & Shift Pay",
+    "description": "Find your time and a half rate, pay for a premium shift and extra earnings above regular pay. Add regular hours for total gross wages.",
+    "category": "worker-pay",
+    "keywords": [
+      "time and a half calculator"
+    ],
+    "relatedToolSlugs": [
+      "overtime-calculator",
+      "paycheck-calculator",
+      "time-card-calculator",
+      "biweekly-timesheet-calculator"
+    ],
+    "relatedGuideSlugs": [
+      "how-overtime-pay-works"
+    ]
+  },
+  {
+    "slug": "biweekly-timesheet-calculator",
+    "title": "Biweekly Timesheet Calculator",
+    "searchTitle": "Biweekly Timesheet Calculator with Breaks, Overtime & CSV",
+    "description": "Enter 14 days of shifts and unpaid breaks. Check each week\u2019s overtime separately and print or download a two-week time card with optional pay.",
+    "category": "worker-pay",
+    "keywords": [
+      "biweekly timesheet calculator"
+    ],
+    "relatedToolSlugs": [
+      "time-card-calculator",
+      "hours-worked-calculator",
+      "decimal-hours-calculator",
+      "time-and-a-half-calculator"
+    ],
+    "relatedGuideSlugs": [
+      "how-to-calculate-work-hours"
+    ]
+  },
+  {
+    "slug": "employee-cost-calculator",
+    "title": "Employee Cost Calculator",
+    "searchTitle": "Employee Cost Calculator | Annual & Hourly Employer Costs",
+    "description": "Estimate the cost of hiring an employee from wages, benefits, employer taxes and overhead. See annual cost and cost per hour worked.",
+    "category": "worker-pay",
+    "keywords": [
+      "employee cost calculator"
+    ],
+    "relatedToolSlugs": [
+      "crew-labor-cost-calculator",
+      "hourly-to-salary-calculator",
+      "salary-to-hourly-calculator",
+      "fte-calculator"
+    ],
+    "relatedGuideSlugs": [
+      "gross-pay-vs-net-pay"
+    ]
+  },
+  {
+    "slug": "fte-calculator",
+    "title": "FTE Calculator",
+    "searchTitle": "FTE Calculator | Full-Time Equivalent Hours & Headcount",
+    "description": "Convert weekly staff hours to full-time equivalents. Combine groups, choose your full-time schedule and export the staffing breakdown.",
+    "category": "worker-pay",
+    "keywords": [
+      "fte calculator"
+    ],
+    "relatedToolSlugs": [
+      "crew-labor-cost-calculator",
+      "time-card-calculator",
+      "pto-accrual-calculator",
+      "employee-cost-calculator"
+    ],
+    "relatedGuideSlugs": [
+      "how-to-calculate-work-hours"
     ]
   }
 ];

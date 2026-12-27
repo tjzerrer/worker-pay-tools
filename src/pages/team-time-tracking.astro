@@ -1,8 +1,9 @@
 ---
+import { timecamp } from "../data/referrals";
 import BaseLayout from "../layouts/BaseLayout.astro";
 const options = [
   {name:"Clockify", link:import.meta.env.PUBLIC_CLOCKIFY_AFFILIATE_URL, direct:"https://clockify.me/features/", text:"If everyone starts at one shop, try a shared kiosk. Test how a supervisor corrects a missed punch, approves a week and exports hours."},
-  {name:"TimeCamp", link:"https://www.timecamp.com/r/t8y4sk2h/", direct:"https://www.timecamp.com/all-features/", text:"If you bill by project, try logging two jobs for one client. Check whether approved hours flow into the invoice and how the budget report handles nonbillable time."}
+  {name:"TimeCamp", link:timecamp, direct:"https://www.timecamp.com/all-features/", text:"If you bill by project, try logging two jobs for one client. Check whether approved hours flow into the invoice and how the budget report handles nonbillable time."}
 ].map(option => ({...option, paid: /^https:\/\//.test(option.link ?? "")}));
 ---
 <BaseLayout title="Time Tracking for Small Crews | CSV, Time Clock or App?" description="Choose between a free weekly wage CSV, a shared time clock and project time tracking. Compare costs and test approvals before paying for software.">
@@ -13,6 +14,7 @@ const options = [
   <section class="reference">
     <h2>If you already have everyone’s hours</h2>
     <p>Use the <a href="/tools/crew-labor-cost-calculator/">free crew calculator</a> and save a CSV for each workweek. Keep a separate, secure record of which row belongs to each person. For individual shifts, start with the <a href="/tools/time-card-calculator/">weekly time card</a>.</p>
+    <p>For two-week payroll, use the <a href="/tools/biweekly-timesheet-calculator/">biweekly timesheet</a>. For staffing decisions, compare <a href="/tools/fte-calculator/">full-time equivalents</a> with the <a href="/tools/employee-cost-calculator/">cost of a new employee</a>.</p>
     <h2>When collecting hours takes too long</h2>
     <p>Multiply the hours you could save each week by your time’s hourly value, then multiply by 52 and divide by 12. Saving half an hour a week at $24 per hour is worth about $52 a month. For six paid seats, a plan above $8.67 per seat would cost more than that time alone is worth.</p>
     <p>These examples use the vendors’ published features. Check plan limits, export access and the full cost for your team before choosing.</p>

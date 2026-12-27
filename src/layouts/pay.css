@@ -64,3 +64,18 @@ button:disabled{opacity:.55;cursor:default}
 .time-pair label,.time-pair input{min-width:0;width:100%}
 .time-pair button{font:inherit;color:#803527;border:1px solid #d0dce1;background:white;border-radius:.5rem;padding:.5rem .8rem}
 @media(max-width:860px){body:has(.work-tools) .site-header{position:static}html:has(.work-tools){scroll-behavior:auto}}
+.planning fieldset{min-width:0;border:1px solid var(--border);padding:.75rem;margin:0 0 1rem;border-radius:12px}
+.planning legend{font-weight:750;color:var(--brand-dark)}
+.planning .calc-panel>p:first-child{margin-top:0}
+.weekday-list{display:flex;gap:.5rem;flex-wrap:wrap}
+.weekday-list label{display:flex;align-items:center;gap:.3rem;padding:.5rem;background:#eff6f8;border-radius:.5rem;cursor:pointer}
+.weekday-list input{width:1rem;height:1rem;accent-color:var(--brand)}
+.shift-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.8fr);gap:.4rem;padding:.7rem 0;border-top:1px solid var(--border)}
+.shift-line strong{grid-column:1/-1}
+.shift-line label{font-weight:600;font-size:.85rem;min-width:0}
+.shift-line input{display:block;min-width:0;width:100%;font-size:1rem;border-radius:.5rem;border:1px solid var(--border-strong);padding:.3rem;min-height:42px;background:#f9fbfd;color:var(--text)}
+.tool-group h3{margin:1.4rem 0 .7rem;font-size:1.2rem;color:var(--brand-dark)}
+@media(max-width:560px){.shift-line{grid-template-columns:repeat(2,minmax(0,1fr))}.shift-line label:last-child{grid-column:1/-1}}
+@media(min-width:861px) and (max-width:1100px){.planning:has(.shift-line){grid-template-columns:1fr}}
+@media screen and (min-width:1101px){.planning:has(.shift-line) .plan-output{position:sticky;top:6rem}}
+@media print{.shift-line{grid-template-columns:1fr 1fr 1fr 1fr;padding:0;align-items:center}.shift-line strong{grid-column:auto}.shift-line input{min-height:0;height:1.35rem;padding:0;border:none;font-size:10pt}.shift-line label{font-size:8pt}.planning fieldset{break-inside:auto}.shift-line{break-inside:avoid}.planning form p{display:none}}

@@ -1,0 +1,54 @@
+---
+import {timecamp} from "../data/referrals";
+const {slug}=Astro.props;
+const annual=slug==="annual-work-hours-calculator", half=slug==="time-and-a-half-calculator", sheet=slug==="biweekly-timesheet-calculator", cost=slug==="employee-cost-calculator";
+---
+{(sheet || cost || slug==="fte-calculator") && <aside class="next-step">
+  <h2>{sheet?"Collecting time cards from a team?":cost?"How does the estimate compare with actual costs?":"Do scheduled hours match actual hours?"}</h2>
+  <p>{sheet?"For one person, the free CSV keeps both weeks together. If you chase multiple time cards, compare a timesheet approval workflow with collecting files by email.":cost?"Record hours against each job for a week. Multiply them by your cost per hour worked to see which projects ran over budget.":"Compare logged hours with the weekly totals above to spot teams consistently working beyond their planned capacity."}</p>
+  <p><strong>Affiliate disclosure</strong> · We may earn a commission if you purchase through this link.</p>
+  <a href={timecamp} data-interest={"TimeCamp "+slug} rel="sponsored nofollow">{sheet?"Explore timesheet approvals with TimeCamp":cost?"Explore project budgets with TimeCamp":"Explore team time reports with TimeCamp"} →</a>
+  <p><a href="/team-time-tracking/">Compare time tracking options for small teams</a></p>
+</aside>}
+<section class="reference">
+ {annual && <>
+  <h2>How many work hours are in a year?</h2>
+  <p>Working 40 hours for 52 weeks gives <strong>2,080 hours</strong>. A calendar year has one or two days beyond those 52 weeks. Whether you work those extra days depends on your schedule.</p>
+  <table><caption>Monday to Friday, eight hours a day before holidays and leave</caption><thead><tr><th>Year</th><th>Workdays</th><th>Hours</th></tr></thead>
+  <tbody>{[[2026,261],[2027,261],[2028,260],[2029,261],[2030,261]].map(([year,n])=><tr><th scope="row">{year}</th><td>{n}</td><td>{(n*8).toLocaleString("en-US")}</td></tr>)}</tbody></table>
+  <h3>How do holidays and PTO affect the total?</h3>
+  <p>In 2027, subtracting 10 paid holidays and 15 paid vacation days from 261 weekdays leaves 236 days worked. At eight hours a day that means 1,888 hours worked and 2,088 paid. If a holiday falls during vacation, count it only once.</p>
+  <p>For a four-day schedule, select the four days you actually work and enter your shift length. Use the <a href="/tools/pto-accrual-calculator/">PTO calculator</a> to estimate available leave.</p>
+ </>}
+ {half && <>
+  <h2>What is time and a half for $20 an hour?</h2>
+  <p>Multiply $20 by 1.5 to get <strong>$30 per hour</strong>. For five qualifying hours that’s $150 in wages, including $50 above straight time. Adding that $50 again would double count the premium.</p>
+  <table><caption>Time and a half for an eight-hour premium shift</caption><thead><tr><th>Base rate</th><th>1.5× rate</th><th>Shift pay</th></tr></thead>
+  <tbody>{[15,16,18,20,22,25,28,30,35,40].map(r=><tr><th scope="row">${r}</th><td>${(r*1.5).toFixed(2)}</td><td>${r*12}</td></tr>)}</tbody></table>
+  <p>Enter premium hours directly here. If you only know your total weekly hours, the <a href="/tools/overtime-calculator/">weekly overtime calculator</a> can split them using a threshold. Check your employer’s policy for holiday and weekend premiums.</p>
+ </>}
+ {sheet && <>
+  <h2>How do you calculate overtime on a biweekly time card?</h2>
+  <p>Start with the first day of your employer’s workweek. Subtract unpaid breaks and add the shifts within each week. With 45 hours in week one and 35 in week two, you have <strong>75 regular hours and 5 overtime hours</strong>.</p>
+  <table><caption>Two-week pay at $20 an hour with a 40-hour weekly threshold</caption><thead><tr><th>Week</th><th>Regular</th><th>OT</th><th>Gross</th></tr></thead>
+  <tbody><tr><th>1</th><td>40</td><td>5</td><td>$950</td></tr><tr><th>2</th><td>35</td><td>0</td><td>$700</td></tr><tr><th>Total</th><td>75</td><td>5</td><td>$1,650</td></tr></tbody></table>
+  <p>Use one shift per row. Times are local clock readings with no daylight saving adjustment. For a shift crossing the week boundary, split at midnight when the workweek starts at midnight. For other boundaries or pay periods that cut across workweeks, calculate complete workweeks separately. A twice-monthly pay period can exceed 14 days.</p>
+ </>}
+ {(sheet||half)&&<p>The <a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay">U.S. Department of Labor</a> explains the weekly rule for covered, nonexempt employees. These estimates assume one regular rate. State rules, bonuses, multiple rates or exemptions may change actual pay.</p>}
+ {cost && <>
+  <h2>How much does a $60,000 employee cost?</h2>
+  <p>Suppose you budget 10% of wages for employer charges, $500 a month for benefits and $2,000 a year for equipment and other costs. Your annual estimate is <strong>$74,000</strong>. The percentage is an example. Use your actual employer rates.</p>
+  <table><caption>Illustrative annual hiring budget</caption><tbody>{[["Salary","$60,000"],["Employer charges","$6,000"],["Benefits","$6,000"],["Other expenses","$2,000"],["Total","$74,000"]].map(([a,b])=><tr><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table>
+  <h3>What does an hour of work cost?</h3>
+  <p>With 2,080 paid hours and 160 hours of paid leave, divide $74,000 by 1,920 working hours to get $38.54 per hour. Exclude employee withholding from additional employer expenses. Add expected overtime separately if it is outside your wage estimate.</p>
+  <p>This budgeting tool uses the rates you supply. It does not compute statutory taxes, wage caps or benefit eligibility. Check the <a href="/tools/annual-work-hours-calculator/">calendar year hours</a> for your schedule.</p>
+ </>}
+ {slug==="fte-calculator" && <>
+  <h2>How do you calculate full-time equivalents?</h2>
+  <p>Divide the sum of weekly scheduled hours by your organization’s full-time weekly hours. Four people working 40 hours and three working 20 hours provide 220 hours. With a 40-hour standard, that is <strong>5.5 FTE across seven people</strong>.</p>
+  <table><caption>Capacity with a 40-hour full-time schedule</caption><thead><tr><th>People</th><th>Hours each</th><th>Total</th><th>FTE</th></tr></thead><tbody><tr><th>4</th><td>40</td><td>160</td><td>4</td></tr><tr><th>3</th><td>20</td><td>60</td><td>1.5</td></tr></tbody></table>
+  <h3>Can the same team have a different FTE?</h3>
+  <p>Yes. With a 37.5-hour benchmark, the same 220 hours represent about 5.87 FTE. Use the same benchmark when comparing teams. For a hiring budget, use the <a href="/tools/employee-cost-calculator/">employee cost calculator</a> for each pay level.</p>
+ </>}
+ <a href="/about/">Calculation assumptions and privacy</a>
+</section>
