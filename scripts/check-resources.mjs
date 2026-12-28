@@ -8,7 +8,7 @@ assert(read("index.html").includes('name="msvalidate.01"'));
 const book=readFileSync("dist/downloads/work-hours.xlsx");
 assert(book.length>5000 && book.toString("ascii",0,2)==="PK");
 assert(read("widgets/pay.html").includes('content="noindex"'));
-assert.equal(read("embed/index.html").match(/<iframe /g)?.length,5);
+assert.equal(read("embed/index.html").match(/<iframe /g)?.length,7);
 for (const name of ["weekly","biweekly"]) {
   const html=read("templates/"+name+"-timesheet/index.html");
   assert.equal(html.match(/<tbody\b/g)?.length,name==="weekly"?1:2);

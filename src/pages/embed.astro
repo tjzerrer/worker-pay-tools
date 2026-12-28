@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const widgets=[["hours","Hours worked","hours-worked"],["salary","Hourly to salary","hourly-to-salary"],["raise","Pay raise","pay-raise"],["decimal","Minutes to decimal hours","decimal-hours"],["overtime","Time and a half","time-and-a-half"]];
+const widgets=[["hours","Hours worked","hours-worked"],["salary","Hourly to salary","hourly-to-salary"],["raise","Pay raise","pay-raise"],["decimal","Minutes to decimal hours","decimal-hours"],["overtime","Time and a half","time-and-a-half"],["labor","Labor cost percentage","labor-cost-percentage"],["utilization","Billable utilization","billable-utilization"]];
 ---
-<BaseLayout title="Free Embeddable Time and Pay Calculators for Websites" description="Preview and copy a free hours worked, salary, pay raise, decimal hours or time and a half widget for your website. No API key, signup or plugin required.">
-<section class="tool-page-intro"><h1>Add a calculator to your website</h1><p>Pick a tool, try the preview and paste its code into a custom HTML block. Your site must allow iframes and scripts inside them. No account or attribution link required.</p></section>
+<BaseLayout title="Free Embeddable Time and Pay Calculators for Websites" description="Preview and copy a free hours worked, salary, pay raise, decimal hours, time and a half, labor cost or utilization widget for your website. No API key, signup or plugin required.">
+<section class="tool-page-intro"><h1>Add a calculator to your website</h1><p>Pick a tool, try the preview and paste its code into a custom HTML block. Your site must allow iframes and scripts inside them. No account or attribution link required. You may optionally credit Time and Pay Tools with a regular link to the full calculator.</p></section>
 <div class="grid">{widgets.map(([id,name,tool])=>{
  const url="https://timeandpaytools.com/widgets/pay.html#"+id;
  const code=`<iframe title="${name}" src="${url}" style="width:100%;height:440px;border:0" loading="lazy" sandbox="allow-scripts"></iframe>`;

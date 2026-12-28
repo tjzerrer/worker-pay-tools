@@ -8,6 +8,8 @@ hours:['Hours worked',[['Start','09:00'],['End','17:00'],['Unpaid minutes',30,14
 salary:['Annual gross pay',[rate,['Hours per week',40,168],['Paid weeks',52,53]],'Constant hourly rate. Excludes overtime premiums and taxes.',(a,b,c)=>money(a*b*c)+' / year'],
 raise:['Pay after raise',[rate,['Raise (%)',5,1000]],'New hourly rate before deductions.',(a,b)=>money(a*(1+b/100))+' / hour'],
 decimal:['Decimal hours',[['Whole hours',1,9999,1],['Minutes',30,59,1]],'Minutes are divided by 60. Rounded to four decimal places.',(a,b)=>hrs(a+b/60)],
+labor:['Labor cost percentage',[['Total labor costs ($)',22000,1000000000],['Revenue ($)',70000,1000000000]],'Same accounting period for both amounts.',(a,b)=>b>0?(a/b*100).toFixed(2)+'%':'Enter positive revenue.'],
+utilization:['Billable utilization',[['Available hours',160,1000000],['Billable hours',112,1000000]],'Billable hours cannot exceed available hours.',(a,b)=>a>0&&b<=a?(b/a*100).toFixed(2)+'%':'Check available and billable hours.'],
 overtime:['Time and a half',[rate,['Overtime hours',5,168]],'Gross pay for the overtime hours only, at 1.5 times the base rate.',(a,b)=>money(a*1.5*b)]};
 const key=location.hash.slice(1),[title,fields,hint,calc]=Object.hasOwn(options,key)?options[key]:options.hours;
 const form=document.querySelector('form'), output=document.querySelector('output');

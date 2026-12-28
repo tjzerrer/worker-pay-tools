@@ -1,6 +1,7 @@
 import { shiftMinutes } from "./numberFormat";
 import { useMemo, useState } from "react";
 import ResultActions from "./ResultActions";
+import SavedTimesheet, {validTime,validNumberText} from "./SavedTimesheet";
 import { formatMoney, formatNumber, formatNumberInput, parseNumberInput } from "./numberFormat";
 
 type DayEntry = {
@@ -465,6 +466,12 @@ export default function TimeCardCalculator() {
             </div>
           )}
 
+          <SavedTimesheet slot="weekly" value={{days,hourlyRate,overtimeRule}} restore={(raw)=>{
+            if(!raw||typeof raw!=="object")return false;
+            const x=raw as {days:DayEntry[];hourlyRate:string;overtimeRule:OvertimeRule};
+            if(!Array.isArray(x.days)||x.days.length<1||x.days.length>7||!x.days.every(d=>d&&validTime(d.start)&&validTime(d.end)&&validNumberText(d.breakMinutes))||!validNumberText(x.hourlyRate)||!["weekly40","daily8"].includes(x.overtimeRule))return false;
+            setDays(x.days.map(d=>({start:d.start,end:d.end,breakMinutes:d.breakMinutes})));setHourlyRate(x.hourlyRate);setOvertimeRule(x.overtimeRule);setTotalHours("");setGrossPay("");setBreakdown(null);setFieldErrors({});return true;
+          }} />
           <div className="tc-grid-head">
             <div>Day</div>
             <div>Start</div>

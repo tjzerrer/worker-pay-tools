@@ -13,8 +13,8 @@ export const tools: Tool[] = [
   {
     slug: "time-card-calculator",
     title: "Time Card Calculator",
-    searchTitle: "Free Time Card Calculator with Overtime, Breaks & CSV",
-    description: "Build a weekly timesheet with daily or weekly overtime. Copy shifts, subtract breaks, then print or download a CSV with regular and overtime hours by day.",
+    searchTitle: "Free Time Card Calculator with Lunch Break & Overtime",
+    description: "Build a free weekly time card with unpaid lunch breaks, daily or weekly overtime and optional gross pay. Copy shifts, print or download a CSV of hours by day.",
     category: "worker-pay",
     keywords: ["time card calculator", "hours worked calculator", "work hours"],
     relatedToolSlugs: ["fte-calculator","biweekly-timesheet-calculator","time-and-a-half-calculator","pto-accrual-calculator", "decimal-hours-calculator",

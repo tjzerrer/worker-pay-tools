@@ -1,5 +1,6 @@
 import {useState} from "react";
 import ResultActions from "./ResultActions";
+import SavedTimesheet,{validTime,validNumberText} from "./SavedTimesheet";
 import {formatMoney as money,parseNumberInput,shiftMinutes} from "./numberFormat";
 import {yearHours,premium,employeeCost,staffing,fortnight} from "./planning";
 
@@ -99,6 +100,13 @@ export default function PlanningTools({slug}:{slug:string}){
           {days.map((row,i)=>Math.floor(i/7)===w&&<div className="shift-line" key={i}><strong>{rowLabel(i)}</strong>{["Start","End","Break (min)"].map((label,j)=><label key={label}>{label}<input aria-label={"Day "+(i+1)+" "+label} type={j===2?"text":"time"} inputMode={j===2?"numeric":undefined} value={row[j]} onChange={e=>setCell(i,j,e.target.value)}/></label>)}</div>)}
         </fieldset>)}
         {field("rate","Hourly rate ($, optional)")}
+        <SavedTimesheet slot="biweekly" value={{days,start:v.start||"",rate:v.rate||""}} restore={raw=>{
+          if(!raw||typeof raw!=="object")return false;
+          const x=raw as {days:string[][];start:string;rate:string};
+          if(!Array.isArray(x.days)||x.days.length!==14||!x.days.every(d=>Array.isArray(d)&&d.length===3&&validTime(d[0])&&validTime(d[1])&&validNumberText(d[2]))||!validNumberText(x.rate)||typeof x.start!=="string"||(x.start!==""&&(!/^\d{4}-\d{2}-\d{2}$/.test(x.start)||!Number.isFinite(Date.parse(x.start))||new Date(x.start).toISOString().slice(0,10)!==x.start||x.start<"1900-01-01"||x.start>"9999-12-18")))return false;
+          clear();change(x.days);set({...v,start:x.start,rate:x.rate});return true;
+        }}/>
+
       </>:<>
         {field("standard","Full-time hours per week")}
         {groups.map((row,i)=><fieldset key={i}><legend>Group {i+1}</legend><div className="time-pair">

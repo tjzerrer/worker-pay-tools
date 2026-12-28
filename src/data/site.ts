@@ -1,5 +1,5 @@
 export const site = {
-  name: "Worker Pay Tools",
+  name: "Time and Pay Tools",
   url: "https://timeandpaytools.com",
   description:
     "Fast worker pay calculators for time cards, overtime, paychecks, gross pay, net pay, and salary conversions.",

@@ -15,7 +15,7 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Worker Pay Tools",
+    name: "Time and Pay Tools",
     url: site.url,
     description:
       "Worker pay calculators and guides for time cards, overtime, salary conversions, and paycheck estimates."
@@ -24,11 +24,11 @@ const structuredData = [
 ---
 
 <BaseLayout
-  title="Free Time Card, Overtime & Pay Calculators | Worker Pay Tools"
+  title="Free Time Card, Overtime & Pay Calculators | Time and Pay Tools"
   description="Calculate hours, overtime, salary and take-home pay. Print a weekly time card or download a crew wage estimate as a CSV. No sign-up required."
   structuredData={structuredData}
   socialImage="/social/home.png"
-  socialImageAlt="Worker Pay Tools social preview card"
+  socialImageAlt="Time and Pay Tools social preview card"
 >
   <section class="hero">
     <div class="hero-shell">
@@ -47,6 +47,8 @@ const structuredData = [
     </div>
   </section>
 
+  <section class="reference"><h2>Plan your 2027 payroll</h2><p>Download example pay schedules, a monthly work-hours chart and a minutes-to-decimal reference. Customize dates using the free calendar generator.</p><div class="quick-links"><a href="/resources/" data-interest="reference-hub-home">Free payroll reference library</a><a href="/tools/payroll-calendar-generator/">Generate a payroll calendar</a></div></section>
+  <section id="favorites" class="reference" hidden><h2>Your favorite calculators</h2><ul class="resource-list"></ul></section>
   <section id="tools" class="section-block" aria-labelledby="tools-heading">
     <div class="section-heading">
       <div>
@@ -95,3 +97,9 @@ const structuredData = [
     </ul>
   </section>
 </BaseLayout>
+
+<script>
+const box=document.querySelector<HTMLElement>('#favorites')!;
+function showFavorites(){try{const slugs=JSON.parse(localStorage.getItem('tpt-favorites-v1')||'[]');const list=box.querySelector('ul')!;list.replaceChildren();if(Array.isArray(slugs))for(const link of document.querySelectorAll<HTMLAnchorElement>('#tools a.resource-card-link')){if(slugs.includes(link.getAttribute('href')?.split('/')[2])){const li=document.createElement('li');li.append(link.cloneNode(true));list.append(li)}}box.hidden=!list.children.length}catch{box.hidden=true}}
+showFavorites();window.addEventListener('pageshow',showFavorites);
+</script>

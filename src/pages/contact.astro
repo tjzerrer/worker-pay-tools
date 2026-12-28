@@ -4,7 +4,7 @@ import { site } from "../data/site";
 
 const title = `Contact | ${site.name}`;
 const description =
-  "Send a message about Worker Pay Tools, calculator suggestions, or questions about the pay calculators.";
+  "Send a message about Time and Pay Tools, calculator suggestions, or questions about the pay calculators.";
 const contactUrl = `${site.url}/contact/`;
 
 const structuredData = [
@@ -51,9 +51,9 @@ const structuredData = [
   <section class="detail-grid">
     <article class="detail-card">
       <h2>Send a message</h2>
-      <p>FormSubmit forwards your name, email and message to Worker Pay Tools. Please leave out pay stubs, employee details and account numbers.</p>
+      <p>FormSubmit forwards your name, email and message to Time and Pay Tools. Please leave out pay stubs, employee details and account numbers.</p>
       <form class="contact-form" action={site.contactFormAction} method="POST">
-        <input type="hidden" name="_subject" value="Worker Pay Tools contact form" />
+        <input type="hidden" name="_subject" value="Time and Pay Tools contact form" />
         <input type="hidden" name="_next" value={`${site.url}/contact/thanks/`} />
         <input type="hidden" name="_captcha" value="false" />
         <input class="contact-form__honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" />

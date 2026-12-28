@@ -1,4 +1,5 @@
 ---
+import ToolShortcut from "../../components/ToolShortcut.astro";
 import BusinessTools from "../../components/calculators/BusinessTools";
 import BusinessNotes from "../../components/BusinessNotes.astro";
 import PlanningTools from "../../components/calculators/PlanningTools";
@@ -106,9 +107,11 @@ const structuredData = [
   {workTool && <WorkTools slug={tool.slug} client:load />}
   {planning && <PlanningTools slug={tool.slug} client:load />}
   {business && <BusinessTools slug={tool.slug} client:load />}
+  <ToolShortcut slug={tool.slug} title={tool.title} />
   <noscript>Enable JavaScript for interactive results. The examples below work without it.</noscript>
   {business ? <BusinessNotes slug={tool.slug} /> : planning ? <PlanningNotes slug={tool.slug} /> : <ToolNotes slug={tool.slug} />}
   <div class="quick-links"><a href="/templates/">Free Excel timesheets and payroll worksheets</a><a href="/embed/">Add a calculator to your website</a></div>
+  {["payroll-calendar-generator","annual-work-hours-calculator","decimal-hours-calculator","time-card-calculator","biweekly-timesheet-calculator"].includes(tool.slug) && <section class="reference"><h2>Free reference sheets</h2><p><a href="/resources/">Download 2027 payroll calendars, work-hours tables and decimal conversion charts.</a></p></section>}
   <RelatedTools currentSlug={tool.slug} />
   <RelatedGuides currentSlug={tool.slug} />
 </ToolLayout>

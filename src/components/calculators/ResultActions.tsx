@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
 
 type ResultActionsProps = {
@@ -11,6 +11,11 @@ export default function ResultActions({ resultName, csv }: ResultActionsProps) {
     track("Calculated", { tool: resultName });
   }, [resultName]);
 
+  const [copyStatus,setCopyStatus]=useState("");
+  async function copy() {
+    if(!csv)return;
+    try{await navigator.clipboard.writeText(csv.map(row=>row.map(cell=>String(cell).replace(/[\t\r\n]/g," ")).join("\t")).join("\n"));setCopyStatus("Copied. Paste into Excel or Google Sheets.");track("Result copied",{tool:resultName})}catch{setCopyStatus("Clipboard unavailable. Use Download CSV.")}
+  }
   function download() {
     if (!csv) return;
     const data = csv.map(row => row.map(cell =>
@@ -68,6 +73,8 @@ export default function ResultActions({ resultName, csv }: ResultActionsProps) {
       `}</style>
 
       {csv && <button type="button" className="result-action-btn result-action-print" onClick={download}>Download CSV</button>}
+      {csv && <button type="button" className="result-action-btn result-action-print" onClick={copy}>Copy results</button>}
+      <span role="status">{copyStatus}</span>
       <button
         type="button"
         className="result-action-btn result-action-print"

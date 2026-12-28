@@ -1,0 +1,20 @@
+---
+const {slug,title}=Astro.props;
+const url=`/tools/${slug}/`;
+---
+<div class="tool-shortcuts" data-tool={slug} data-title={title} data-url={url}>
+  <button type="button" class="secondary-button" data-favorite aria-pressed="false">Save favorite</button><button type="button" class="secondary-button" data-share>Share calculator</button><span aria-live="polite"></span>
+</div>
+<style>.tool-shortcuts{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}.tool-shortcuts span{font-size:.85rem}</style>
+<script>
+import {track} from '@vercel/analytics';
+for(const box of document.querySelectorAll<HTMLElement>('.tool-shortcuts')){
+ const fav=box.querySelector<HTMLButtonElement>('[data-favorite]')!,share=box.querySelector<HTMLButtonElement>('[data-share]')!,status=box.querySelector('span')!;
+ const key='tpt-favorites-v1', slug=box.dataset.tool!;
+ const get=():string[]=>{const raw=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(raw)?raw.filter(x=>typeof x==='string'):[]};
+ const refresh=()=>{const active=get().includes(slug);fav.textContent=active?'Remove favorite':'Save favorite';fav.setAttribute('aria-pressed',String(active))};
+ try{refresh()}catch{fav.disabled=true;status.textContent='Browser storage unavailable.'}
+ fav.onclick=()=>{try{const list=get(),active=list.includes(slug);localStorage.setItem(key,JSON.stringify(active?list.filter(x=>x!==slug):[...list,slug]));refresh();status.textContent=active?'Removed.':'Saved to your favorites on the home page.';if(!active)track('Tool favorited',{tool:slug})}catch{status.textContent='Unable to save favorite.'}};
+ share.onclick=async()=>{const url=new URL(box.dataset.url!,location.origin).href;try{if(navigator.share){await navigator.share({title:box.dataset.title,url})}else{await navigator.clipboard.writeText(url);status.textContent='Calculator link copied.'}track('Tool shared',{tool:slug})}catch(e){if((e as Error).name!=='AbortError')status.textContent='Copy the calculator address from your browser.'}};
+}
+</script>
